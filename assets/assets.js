@@ -81,13 +81,14 @@ export const workData = [
     title: "Trendlama",
     description: "E-commerce website for trendy fashion",
     bgImage: "/trendlama.png",
-    link: "https://trendlama.netlify.app/",
+    link: "https://trendlama-shop.vercel.app/",
   },
   {
-    title: "Omnifood",
-    description: "food delivery landing page.",
-    bgImage: "/work-1.png",
-    link: "https://omnifood-mohandd.netlify.app/",
+    title: "Mavenssolution",
+    description:
+      "help home service businesses generate exclusive, intent-based leads.",
+    bgImage: "/mavens.png",
+    link: "https://mavens-solution.vercel.app/",
   },
   // {
   //   title: "Resume Analyzer",
@@ -96,7 +97,7 @@ export const workData = [
   //   link: "https://react-ai-resume-analyzer.netlify.app/",
   // },
   {
-    title: "KIENTIC",
+    title: "Prime-Wheels",
     description: "E-commerce for luxury cars",
     bgImage: "/KIENTIC.png",
     link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
