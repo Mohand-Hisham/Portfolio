@@ -153,7 +153,7 @@ export const infoList = [
     icon: assets.code_icon,
     iconDark: assets.code_icon_dark,
     title: "Languages",
-    description: "HTML, CSS, JavaScript, React, Next.js",
+    description: "HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB",
   },
   {
     icon: assets.edu_icon,
