@@ -5,7 +5,7 @@ import React from "react";
 const About = ({ isDarkMode }) => {
   return (
     <>
-      <div id="About" className="scroll-mt-20 w-full py-10 px-[12%]">
+      <div id="about" className="scroll-mt-20 w-full py-10 px-[12%]">
         <h4 className="text-lg text-center font-Ovo">Introduction</h4>
         <h2 className=" w-full text-5xl text-center font-Ovo">About</h2>
 
@@ -50,7 +50,7 @@ const About = ({ isDarkMode }) => {
             </ul>
             <div>
               <h4 className="my-6 text-gray-700 font-Ovo dark:text-white/80">
-                Tools i use
+                Tools I use
               </h4>
               <ul className="flex gap-2 items-center">
                 {toolsData.map((tool, index) => (

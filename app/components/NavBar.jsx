@@ -70,7 +70,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             </a>
           </li>
           <li>
-            <a className="font-Ovo" href="#About">
+            <a className="font-Ovo" href="#about">
               About me
             </a>
           </li>
@@ -85,7 +85,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             </a>
           </li>
           <li>
-            <a className="font-Ovo" href="#Contact">
+            <a className="font-Ovo" href="#contact">
               Contact
             </a>
           </li>
@@ -96,7 +96,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             <Image
               src={isDarkMode ? assets.sun_icon : assets.moon_icon}
               className="w-6"
-              alt="moon-icon"
+              alt={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             />
           </button>
           <a
@@ -115,7 +115,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             <Image
               src={isDarkMode ? assets.menu_white : assets.menu_black}
               className="w-6"
-              alt="moon-icon"
+              alt="Open menu"
             />
           </button>
         </div>
@@ -153,7 +153,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             </a>
           </li>
           <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#Contact">
+            <a className="font-Ovo" href="#contact">
               Contact
             </a>
           </li>

@@ -21,14 +21,14 @@ const Footers = ({ isDarkMode }) => {
         </div>
       </div>
       <div className="text-center sm:flex justify-between mx-[10%] py-6  mt-12 text-gray-600 border-t border-gray-400 ">
-        <p className="text-sm">© 2025 Mohanad Hisham. All rights reserved.</p>
+        <p className="text-sm">© 2026 Mohanad Hisham. All rights reserved.</p>
         <ul className="flex items-center justify-center mt-4 gap-6 sm:mt-0 ">
           <li>
             <a
-              href="https://github.com/Mohand-Hisham/mohand-hisham/tree/main"
+              href="https://github.com/Mohand-Hisham"
               target="_blank"
             >
-              Github
+              GitHub
             </a>
           </li>
           <li>
