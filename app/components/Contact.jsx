@@ -22,7 +22,7 @@ const Contact = ({ isDarkMode }) => {
 
   return (
     <div
-      id="Contact"
+      id="contact"
       className="scroll-mt-20 w-full py-10 px-[12%] bg-[url('/footer-bg-color.png')] bg-no-repeat bg-center bg-[length:90%_auto] dark:bg-none"
     >
       <h4 className="text-lg text-center font-Ovo">Get in touch</h4>
@@ -42,7 +42,7 @@ const Contact = ({ isDarkMode }) => {
             name="name"
           />
           <input
-            type="text"
+            type="email"
             placeholder="Enter your email"
             required
             className="flex-1 p-3 outline-none  border-gray-400 rounded-md bg-white border-[0.5px] dark:bg-darkHover/50 dark:border-white/90"

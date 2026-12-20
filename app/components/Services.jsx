@@ -5,10 +5,10 @@ import React from "react";
 const Services = () => {
   return (
     <div id="services" className="scroll-mt-20 w-full py-10 px-[12%]">
-      <h4 className="text-lg text-center font-Ovo">What i offers</h4>
+      <h4 className="text-lg text-center font-Ovo">What I offer</h4>
       <h2 className=" w-full text-5xl text-center font-Ovo">My services</h2>
       <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
-        Frontend Developer passionate about building beautiful, responsive
+        Front-end developer passionate about building beautiful, responsive
         websites. Committed to clean code and modern web standards.
       </p>
       <div className="grid grid-cols-auto gap-6 my-10">

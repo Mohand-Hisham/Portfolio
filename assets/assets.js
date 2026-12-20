@@ -79,14 +79,14 @@ export const assets = {
 export const workData = [
   {
     title: "Trendlama",
-    description: "E-commerce website for trendy fashion",
+    description: "Fashion store with cart and filters. Next.js, TypeScript, Tailwind CSS",
     bgImage: "/trendlama.png",
     link: "https://trendlama-shop.vercel.app/",
   },
   {
     title: "Mavenssolution",
     description:
-      "help home service businesses generate exclusive, intent-based leads.",
+      "Lead-generation landing page for home-service contractors. React, TypeScript, Tailwind CSS",
     bgImage: "/mavens.png",
     link: "https://mavens-solution.vercel.app/",
   },
@@ -97,8 +97,9 @@ export const workData = [
   //   link: "https://react-ai-resume-analyzer.netlify.app/",
   // },
   {
-    title: "Prime-Wheels",
-    description: "E-commerce for luxury cars",
+    title: "PrimeWheels",
+    description:
+      "Luxury car catalog with search and filters. React, TypeScript, Tailwind CSS",
     bgImage: "/KIENTIC.png",
     link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
   },
@@ -110,8 +111,8 @@ export const workData = [
   //   link: "https://appie-mohandd.netlify.app/",
   // },
   {
-    title: "Project Managment",
-    description: "Traking and managing projects",
+    title: "Project Management",
+    description: "Task tracking app with CRUD and state management. React",
     bgImage: "/work-4.png",
     link: "https://react-project-managment.netlify.app/",
   },
@@ -122,7 +123,7 @@ export const serviceData = [
     icon: assets.react_icon,
     title: "Web design",
     description:
-      "Building interactive web applications using React and Next.js...",
+      "Building interactive web applications using React and Next.js",
     link: "",
   },
   {
@@ -135,12 +136,12 @@ export const serviceData = [
     icon: assets.responsive_icon,
     title: "Performance Optimization",
     description:
-      "Optimizing web applications for speed, SEO, and user experience...",
+      "Optimizing web applications for speed, SEO, and user experience",
     link: "",
   },
   {
     icon: assets.api_integration_icon,
-    title: "API Integration ",
+    title: "API Integration",
     description:
       "Connecting frontends with backend services and third-party APIs",
     link: "",
@@ -152,19 +153,19 @@ export const infoList = [
     icon: assets.code_icon,
     iconDark: assets.code_icon_dark,
     title: "Languages",
-    description: "HTML, CSS, JavaScript React Js, Next Js",
+    description: "HTML, CSS, JavaScript, React, Next.js",
   },
   {
     icon: assets.edu_icon,
     iconDark: assets.edu_icon_dark,
     title: "Education",
-    description: "B.Tech in Computer Science",
+    description: "Bachelor of Computer Science, Ain Shams University",
   },
   {
     icon: assets.project_icon,
     iconDark: assets.project_icon_dark,
     title: "Projects",
-    description: "Built more than 5 projects",
+    description: "4 deployed projects",
   },
 ];
 
