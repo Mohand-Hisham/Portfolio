@@ -78,17 +78,21 @@ export const assets = {
 
 export const workData = [
   {
-    title: "Trendlama",
-    description: "Fashion store with cart and filters. Next.js, TypeScript, Tailwind CSS",
+    title: "TrendLama",
+    description: "Clothing store with category filters, cart and a validated checkout.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Zod"],
     bgImage: "/trendlama.png",
     link: "https://trendlama-shop.vercel.app/",
+    repo: "https://github.com/Mohand-Hisham/trendlama-shop",
   },
   {
-    title: "Mavenssolution",
+    title: "Mavens Solution",
     description:
-      "Lead-generation landing page for home-service contractors. React, TypeScript, Tailwind CSS",
-    bgImage: "/mavens.png",
+      "Lead-generation site for home-service contractors with a contact form that sends email.",
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
+    bgImage: "/Mavens.png",
     link: "https://mavens-solution.vercel.app/",
+    repo: "https://github.com/Mohand-Hisham/Mavens-solution",
   },
   // {
   //   title: "Resume Analyzer",
@@ -99,9 +103,11 @@ export const workData = [
   {
     title: "PrimeWheels",
     description:
-      "Luxury car catalog with search and filters. React, TypeScript, Tailwind CSS",
+      "Electric car catalog with search, filters, side-by-side compare and favorites.",
+    stack: ["React", "TypeScript", "TanStack Start", "Tailwind CSS"],
     bgImage: "/KIENTIC.png",
     link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
+    repo: "https://github.com/Mohand-Hisham/prime-wheels",
   },
 
   // {
@@ -112,7 +118,8 @@ export const workData = [
   // },
   {
     title: "Project Management",
-    description: "Task tracking app with CRUD and state management. React",
+    description: "Task tracking app with CRUD and state management.",
+    stack: ["React"],
     bgImage: "/work-4.png",
     link: "https://react-project-managment.netlify.app/",
   },
