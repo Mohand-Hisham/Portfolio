@@ -116,7 +116,7 @@ export const workData = [
       "Upload a resume and get an AI-generated ATS score with improvement tips.",
     stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Puter.js"],
     bgImage: "/work-2.png",
-    link: "https://react-ai-resume-analyzer.netlify.app/",
+    link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
   },
 ];
