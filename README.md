@@ -25,7 +25,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 | TrendLama | Clothing store with filters, cart and checkout | Next.js, TypeScript, Tailwind CSS, Zustand, Zod | [trendlama-shop](https://github.com/Mohand-Hisham/trendlama-shop) |
 | Mavens Solution | Lead-generation site with an email contact form | React, TypeScript, Vite, Tailwind CSS, Supabase | [Mavens-solution](https://github.com/Mohand-Hisham/Mavens-solution) |
 | PrimeWheels | Electric car catalog with search, filters and compare | React, TypeScript, TanStack Start, Tailwind CSS | [prime-wheels](https://github.com/Mohand-Hisham/prime-wheels) |
-| Project Management | Task tracking app with CRUD and state management | React | |
+| AI Resume Analyzer | Resume checker with an AI-generated ATS score and improvement tips | React, TypeScript, React Router, Tailwind CSS, Zustand, Puter.js | [ai-resume-analyzer](https://github.com/Mohand-Hisham/ai-resume-analyzer) |
 
 ## Run it locally
 

@@ -94,12 +94,6 @@ export const workData = [
     link: "https://mavens-solution.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/Mavens-solution",
   },
-  // {
-  //   title: "Resume Analyzer",
-  //   description: "AI-powered app analyze resumes",
-  //   bgImage: "/work-2.png",
-  //   link: "https://react-ai-resume-analyzer.netlify.app/",
-  // },
   {
     title: "PrimeWheels",
     description:
@@ -117,11 +111,13 @@ export const workData = [
   //   link: "https://appie-mohandd.netlify.app/",
   // },
   {
-    title: "Project Management",
-    description: "Task tracking app with CRUD and state management.",
-    stack: ["React"],
-    bgImage: "/work-4.png",
-    link: "https://react-project-managment.netlify.app/",
+    title: "AI Resume Analyzer",
+    description:
+      "Upload a resume and get an AI-generated ATS score with improvement tips.",
+    stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Puter.js"],
+    bgImage: "/work-2.png",
+    link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
+    repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
   },
 ];
 
