@@ -56,20 +56,20 @@ export const workData = [
   {
     title: "TrendLama",
     description:
-      "Shoppers filter clothes by category, choose a size and color, and go through a three-step checkout. The payment is a demo.",
+      "Shoppers search 230 products, log in with email or Google, and find their orders in their account. The payment is a demo.",
     decision:
-      "The category is kept in the page address, so a filtered page can be shared or bookmarked.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Zod"],
-    bgImage: "/trendlama.png",
+      "An order and its stock are saved in one step in MongoDB, so two people can never buy the same last item.",
+    stack: ["Next.js", "TypeScript", "MongoDB", "Better Auth", "Tailwind CSS", "Zustand"],
+    bgImage: "/trendlama-shop.png",
     link: "https://trendlama-shop.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/trendlama-shop",
     // Shown by the X-ray. Facts come from the project README.
     flow: {
       start: ["Shopper", "Next.js pages"],
       paths: [
-        [["Page URL", "holds the category"], ["Product grid", "filtered to match"]],
-        [["Zustand", "holds the cart"], ["localStorage", "survives a refresh"]],
-        [["Zod", "checks every form"], ["Demo payment", "no card is charged"]],
+        [["/api/orders", "works out the real price"], ["MongoDB", "saves order and stock together"]],
+        [["Better Auth", "email or Google"], ["Sessions", "kept in the database"]],
+        [["Zustand", "holds the bag"], ["localStorage", "survives a refresh"]],
       ],
     },
   },
@@ -128,7 +128,7 @@ export const serviceData = [
   {
     title: "APIs and data",
     description:
-      "Server routes, sign-in and databases. In AI Resume Analyzer they keep the AI key off the browser and each person's records private.",
+      "Server routes, sign-in and databases. In TrendLama they keep products, stock, orders and accounts in MongoDB.",
   },
   {
     title: "Layouts for every screen",
