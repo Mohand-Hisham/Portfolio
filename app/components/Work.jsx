@@ -1,85 +1,117 @@
-import { assets, workData } from "@/assets/assets";
+import { useState } from "react";
 import Image from "next/image";
-import React from "react";
+import { workData } from "@/assets/assets";
+import RequestFlow from "./RequestFlow";
 
-const Work = ({ isDarkMode }) => {
+const Project = ({ project, large }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div id="work" className="scroll-mt-20 w-full py-10 px-[12%]">
-      <h4 className="text-lg text-center font-Ovo">My portfolio</h4>
-      <h2 className=" w-full  text-5xl text-center font-Ovo">My latest work</h2>
-      <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
-        Welcome to my web development portfolio! Explore a collection of
-        full-stack and front-end projects, each with a live demo and its source
-        code.
-      </p>
-
-      <div className="grid grid-cols-auto my-10 mb-40 gap-6">
-        {workData.map((project, index) => (
-          <div key={index} className="flex flex-col gap-3">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open the live demo of ${project.title}`}
-            >
-              <div
-                style={{ backgroundImage: `url(${project.bgImage})` }}
-                className="aspect-square bg-no-repeat bg-cover rounded-lg cursor-pointer relative group"
-              >
-                <div className="bg-white absolute w-10/12 rounded-md py-3 px-5  bottom-5  left-1/2 -translate-x-1/2 duration-500  flex items-center justify-between group-hover:bottom-7 shadow-lg">
-                  <div className="flex-1  pr-3">
-                    <h3 className="font-semibold dark:text-black">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className=" flex-shrink-0 border rounded-full border-black w-9 h-9  flex justify-center items-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                    <Image src={assets.send_icon} alt="" className="w-4" />
-                  </div>
-                </div>
-              </div>
-            </a>
-
-            {project.stack && (
-              <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="text-xs font-Ovo border border-gray-400 rounded-full px-3 py-1 dark:border-white/50"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="flex gap-4 text-sm font-Ovo">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:opacity-70"
-              >
-                Live demo
-              </a>
-              {project.repo && (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:opacity-70"
-                >
-                  Source code
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+    <article
+      className={`flex flex-col overflow-hidden rounded-frame border border-line bg-canvas ${
+        large ? "lg:col-span-3 lg:grid lg:grid-cols-[7fr_5fr]" : ""
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden ${
+          large ? "aspect-[4/3] lg:aspect-auto lg:min-h-[440px]" : "aspect-[4/3] sm:aspect-[3/2]"
+        }`}
+      >
+        <Image
+          src={project.bgImage}
+          alt={`${project.title} home page`}
+          fill
+          sizes={
+            large
+              ? "(min-width: 1024px) 55vw, 100vw"
+              : "(min-width: 1024px) 45vw, 100vw"
+          }
+          className="object-cover object-left-top"
+        />
+        {/* The X-ray opens from the corner nearest its button. */}
+        <div
+          aria-hidden={!isOpen}
+          className={`xray absolute inset-0 transition-[clip-path] duration-700 ease-in-out motion-reduce:transition-none ${
+            isOpen
+              ? "[clip-path:circle(150%_at_0%_100%)]"
+              : "[clip-path:circle(0%_at_0%_100%)]"
+          }`}
+        >
+          <RequestFlow flow={project.flow} compact={!large} />
+        </div>
       </div>
-    </div>
+
+      <div
+        className={`flex flex-1 flex-col p-6 ${large ? "lg:justify-center lg:p-10" : ""}`}
+      >
+        <h3
+          className={`font-display font-bold leading-tight tracking-[-0.01em] ${
+            large ? "text-3xl lg:text-4xl" : "text-2xl"
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p className={`mt-2 text-muted ${large ? "lg:text-lg" : ""}`}>
+          {project.description}
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+          {project.stack.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-chip bg-band px-2 py-1 text-sm leading-snug"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+        <div
+          className={`flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 ${large ? "" : "mt-auto"}`}
+        >
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            className={`btn-xray ${
+              isOpen ? "!bg-ink !text-canvas" : ""
+            }`}
+          >
+            X-ray
+            <span className="sr-only"> of {project.title}</span>
+          </button>
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2 font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            Live demo
+          </a>
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2 font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            Source code
+          </a>
+        </div>
+      </div>
+    </article>
   );
 };
+
+const Work = () => (
+  <section id="work" className="section bg-band">
+    <h2 className="heading">Four projects, all live</h2>
+    <p className="mt-4 max-w-xl text-lg text-muted">
+      Open the demo, read the code, or press X-ray to see how each one works.
+    </p>
+    <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      {workData.map((project, index) => (
+        <Project key={project.title} project={project} large={index === 0} />
+      ))}
+    </div>
+  </section>
+);
 
 export default Work;

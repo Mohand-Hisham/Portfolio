@@ -78,12 +78,39 @@ export const assets = {
 
 export const workData = [
   {
+    title: "AI Resume Analyzer",
+    description:
+      "Scores a CV against a real job, tailors it, and builds ATS-ready CVs.",
+    stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Firebase"],
+    bgImage: "/resume-analyzer.png",
+    link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
+    repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
+    // Shown by the X-ray. Facts come from the project README.
+    flow: {
+      start: ["Browser", "React Router, Zustand"],
+      paths: [
+        [["/api/ai", "keeps the AI key secret"], ["AI model", "reads the CV"]],
+        [["/api/job", "reads job links safely"], ["Job page", "the real posting"]],
+        [["Firebase Auth", "who is signed in"], ["Firestore", "rules guard each record"]],
+      ],
+    },
+  },
+  {
     title: "TrendLama",
     description: "Clothing store with category filters, cart and a validated checkout.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Zod"],
     bgImage: "/trendlama.png",
     link: "https://trendlama-shop.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/trendlama-shop",
+    // Shown by the X-ray. Facts come from the project README.
+    flow: {
+      start: ["Shopper", "Next.js pages"],
+      paths: [
+        [["Page URL", "holds the category"], ["Product grid", "filtered to match"]],
+        [["Zustand", "holds the cart"], ["localStorage", "survives a refresh"]],
+        [["Zod", "checks every form"], ["Demo payment", "no card is charged"]],
+      ],
+    },
   },
   {
     title: "Mavens Solution",
@@ -93,6 +120,13 @@ export const workData = [
     bgImage: "/Mavens.png",
     link: "https://mavens-solution.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/Mavens-solution",
+    // Shown by the X-ray. Facts come from the project README.
+    flow: {
+      start: ["Contact form", "checked in the browser"],
+      paths: [
+        [["Supabase", "Edge Function in Deno"], ["Resend", "sends the email"]],
+      ],
+    },
   },
   {
     title: "PrimeWheels",
@@ -102,6 +136,14 @@ export const workData = [
     bgImage: "/KIENTIC.png",
     link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
     repo: "https://github.com/Mohand-Hisham/prime-wheels",
+    // Shown by the X-ray. Facts come from the project README.
+    flow: {
+      start: ["Visitor", "React 19 pages"],
+      paths: [
+        [["TanStack Start", "renders on the server"], ["cars.ts", "typed car data"]],
+        [["Context store", "cart and favorites"], ["localStorage", "survives a reload"]],
+      ],
+    },
   },
 
   // {
@@ -110,15 +152,6 @@ export const workData = [
   //   bgImage: "/work-3.png",
   //   link: "https://appie-mohandd.netlify.app/",
   // },
-  {
-    title: "AI Resume Analyzer",
-    description:
-      "Scores a CV against a real job, tailors it, and builds ATS-ready CVs.",
-    stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Firebase"],
-    bgImage: "/resume-analyzer.png",
-    link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
-    repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
-  },
 ];
 
 export const serviceData = [
@@ -173,9 +206,9 @@ export const infoList = [
 ];
 
 export const toolsData = [
-  assets.vscode,
-  assets.firebase,
-  assets.mongodb,
-  assets.github,
-  assets.git,
+  { name: "VS Code", icon: assets.vscode },
+  { name: "Firebase", icon: assets.firebase },
+  { name: "MongoDB", icon: assets.mongodb },
+  { name: "GitHub", icon: assets.github },
+  { name: "Git", icon: assets.git },
 ];

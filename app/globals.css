@@ -2,48 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  font-family: Outfit;
+:root {
+  --canvas: #ffffff;
+  --band: #f5f3fa;
+  --ink: #1f1633;
+  --muted: #5c5470;
+  --line: #cfcfdb;
 }
 
-/* The hero's X-ray layer always wears the opposite theme to the page. */
-.hero-surface,
-.dark .hero-xray {
-  --hero-bg: #ffffff;
-  --hero-ink: #11001f;
-  --hero-accent: #d0103f;
+.dark {
+  --canvas: #1f1633;
+  --band: #150f23;
+  --ink: #ffffff;
+  --muted: #bdb8c0;
+  --line: #4a3f73;
 }
 
-.dark .hero-surface,
-.hero-xray {
-  --hero-bg: #11001f;
-  --hero-ink: #ffffff;
-  --hero-accent: #ff6b8f;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
 }
 
-.dark .hero-xray {
-  --hero-bg: #efe6ff;
-}
+@layer components {
+  .wrap {
+    @apply px-5 lg:px-8 xl:px-[8%];
+  }
 
-.hero-surface,
-.hero-xray {
-  background-color: var(--hero-bg);
-  color: var(--hero-ink);
-}
+  .section {
+    @apply wrap scroll-mt-[72px] py-20 lg:py-28;
+  }
 
-.hero-outline {
-  color: var(--hero-bg);
-  -webkit-text-stroke: 2.5px var(--hero-ink);
-  paint-order: stroke fill;
-}
+  .heading {
+    @apply font-display font-extrabold text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.05] tracking-[-0.02em] [text-wrap:balance];
+    font-stretch: 88%;
+  }
 
-/* .dark {
-  background-color: red !important;
-} */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center rounded-btn border border-ink px-5 text-sm font-bold uppercase leading-none tracking-[0.2px] transition-colors;
+  }
 
-/* The lens follows a mouse; touch screens get a grip to drag it with. */
-.lens-grip {
-  display: none;
+  .btn-solid {
+    @apply bg-ink text-canvas hover:bg-transparent hover:text-ink;
+  }
+
+  .btn-line {
+    @apply hover:bg-ink hover:text-canvas;
+  }
+
+  /* Lime is reserved for the X-ray, so this is the only lime button. */
+  .btn-xray {
+    @apply inline-flex h-11 items-center justify-center rounded-btn bg-xray px-4 text-sm font-bold uppercase leading-none tracking-[0.2px] text-xray-ink transition-colors hover:bg-[#d3f77a];
+  }
+
+  .field {
+    @apply w-full rounded-field border border-[#8d87a0] bg-white px-3 py-3 text-base leading-normal text-xray-ink;
+  }
+
+  /* Everything inside the X-ray uses one palette, in both themes. */
+  .xray {
+    --canvas: #c2ef4e;
+    --band: #c2ef4e;
+    --ink: #1f1633;
+    --muted: #1f1633;
+    --line: #1f1633;
+    @apply bg-canvas text-ink;
+  }
+
+  .outline-text {
+    color: var(--canvas);
+    -webkit-text-stroke: 2.5px var(--ink);
+    paint-order: stroke fill;
+  }
+
+  /* The lens follows a mouse; touch screens get a grip to drag it with. */
+  .lens-grip {
+    display: none;
+  }
 }
 
 @media (hover: none) {

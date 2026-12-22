@@ -36,10 +36,10 @@ export default function Home({ heroSource }) {
     <>
       <NavBar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
       <Header source={heroSource} />
-      <About isDarkMode={isDarkMode} />
-      <Services isDarkMode={isDarkMode} />
-      <Work isDarkMode={isDarkMode} />
-      <Contact isDarkMode={isDarkMode} />
+      <Work />
+      <About />
+      <Services />
+      <Contact />
       <Footers isDarkMode={isDarkMode} />
     </>
   );

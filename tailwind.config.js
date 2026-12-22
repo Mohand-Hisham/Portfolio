@@ -1,29 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Values live in app/globals.css and switch with the theme. See DESIGN.md.
       colors: {
-        lighHover: "#fcf4ff",
-        darkHover: "#2a004a",
-        darkTheme: "#11001F",
+        canvas: "var(--canvas)",
+        band: "var(--band)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
+        xray: { DEFAULT: "#c2ef4e", ink: "#1f1633", deep: "#422082" },
       },
       fontFamily: {
-        Outfit: ["Outfit", "sans-serif"],
-        Ovo: ["Ovo", "serif"],
+        sans: ["var(--font-rubik)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-rubik)", "sans-serif"],
         code: ["var(--font-mono)", "monospace"],
       },
-      boxShadow: {
-        black: "4px 4px 0 #000",
-        white: "4px 4px 0 #fff",
-      },
-      gridTemplateColumns: {
-        auto: "repeat(auto-fit,minmax(200px,1fr))",
-      },
+      borderRadius: { chip: "4px", field: "6px", btn: "8px", frame: "18px" },
     },
   },
   darkMode: "selector",

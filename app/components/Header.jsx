@@ -151,14 +151,14 @@ const Header = ({ source }) => {
         >
           <m.div
             style={{ width: diameter, height: diameter }}
-            className="relative -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#d0103f] dark:border-[#ff6b8f]"
+            className="relative -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-xray-ink"
           >
             <span
               onPointerDown={(e) =>
                 e.currentTarget.setPointerCapture(e.pointerId)
               }
               onPointerMove={drag}
-              className="lens-grip absolute left-[85.4%] top-[85.4%] h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#d0103f] text-white touch-none pointer-events-auto"
+              className="lens-grip absolute left-[85.4%] top-[85.4%] h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-canvas touch-none pointer-events-auto"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
@@ -170,7 +170,9 @@ const Header = ({ source }) => {
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
-          className="absolute z-10 right-5 lg:right-8 xl:right-[8%] top-[100px] h-11 px-5 rounded-full bg-[#d0103f] text-white text-sm font-medium leading-none hover:bg-[#ab0b32] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d0103f] dark:focus-visible:outline-[#ff6b8f]"
+          className={`btn-xray absolute right-5 top-[100px] z-10 lg:right-8 xl:right-[8%] ${
+            isOpen ? "!bg-xray-ink !text-xray" : ""
+          }`}
         >
           {isOpen ? "Close X-ray" : "Full X-ray"}
         </button>

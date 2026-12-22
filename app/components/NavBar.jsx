@@ -34,51 +34,42 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
 
   return (
     <>
-      <div>
-        <Image
-          src={assets.header_bg_color}
-          alt=""
-          className="top-0 right-0 fixed right-0 -z-10 w-full translate-y-[-80%] dark:hidden"
-        />
-      </div>
       <nav
-        className={`px-5 lg:px-8 xl:px-[8%] h-[72px] flex justify-between items-center w-full fixed top-0 z-50 bg-white dark:bg-darkTheme ${
-          isScroll ? "shadow-sm dark:shadow-white/20" : ""
+        className={`wrap h-[72px] flex justify-between items-center w-full fixed top-0 z-50 bg-canvas border-b transition-colors ${
+          isScroll ? "border-line" : "border-transparent"
         }`}
       >
         <a href="#top">
           <Image
             src={isDarkMode ? assets.logo_dark : assets.logo}
-            className="w-28 cursor-pointer mr-14"
+            className="w-28 cursor-pointer mr-14 mix-blend-multiply dark:mix-blend-normal"
             alt="Logo"
           />
         </a>
 
-        <ul
-          className="hidden md:flex gap-6 lg:gap-8 items-center"
-        >
+        <ul className="hidden md:flex gap-6 lg:gap-8 items-center">
           <li>
-            <a className="font-Ovo" href="#top">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#top">
               Home
             </a>
           </li>
           <li>
-            <a className="font-Ovo" href="#about">
-              About me
-            </a>
-          </li>
-          <li>
-            <a className="font-Ovo" href="#services">
-              Services
-            </a>
-          </li>
-          <li>
-            <a className="font-Ovo" href="#work">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
               My work
             </a>
           </li>
           <li>
-            <a className="font-Ovo" href="#contact">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
+              About me
+            </a>
+          </li>
+          <li>
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#services">
+              Services
+            </a>
+          </li>
+          <li>
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#contact">
               Contact
             </a>
           </li>
@@ -94,14 +85,9 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
           </button>
           <a
             href="#contact"
-            className="hidden lg:flex gap-3 items-center px-10 py-2.5 border border-gray-500 ml-4 rounded-full dark:border-white/50"
+            className="btn btn-line !hidden !h-11 ml-4 lg:!inline-flex"
           >
-            Contact
-            <Image
-              src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon}
-              className="w-3"
-              alt="arrow-icon"
-            />
+            Contact me
           </a>
 
           <button onClick={openMenu} className="block md:hidden ml-3">
@@ -116,7 +102,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
 
         <ul
           ref={sideMenu}
-          className="flex md:hidden flex-col gap-4 fixed top-0 bottom-0 -right-64 py-20 px-10 w-64 h-screen bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white"
+          className="flex md:hidden flex-col gap-4 fixed top-0 bottom-0 -right-64 py-20 px-10 w-64 h-screen bg-band transition duration-500"
         >
           <div onClick={closeMenu} className="absolute right-6 top-6">
             <Image
@@ -126,27 +112,27 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             />
           </div>
           <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#top">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#top">
               Home
             </a>
           </li>
           <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#about">
-              About me
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#services">
-              Services
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#work">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
               My work
             </a>
           </li>
           <li onClick={closeMenu}>
-            <a className="font-Ovo" href="#contact">
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
+              About me
+            </a>
+          </li>
+          <li onClick={closeMenu}>
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#services">
+              Services
+            </a>
+          </li>
+          <li onClick={closeMenu}>
+            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#contact">
               Contact
             </a>
           </li>
