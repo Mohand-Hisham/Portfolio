@@ -1,20 +1,20 @@
 import localFont from "next/font/local";
-import "../globals.css";
+import "./globals.css";
 
 // Bundled so builds don't depend on Google Fonts.
 const rubik = localFont({
-  src: "../fonts/Rubik.woff2",
+  src: "./fonts/Rubik.woff2",
   weight: "300 900",
   variable: "--font-rubik",
 });
 const display = localFont({
-  src: "../fonts/BricolageGrotesque.woff2",
+  src: "./fonts/BricolageGrotesque.woff2",
   weight: "200 800",
   declarations: [{ prop: "font-stretch", value: "75% 100%" }],
   variable: "--font-display",
 });
 const mono = localFont({
-  src: "../fonts/JetBrainsMono.woff2",
+  src: "./fonts/JetBrainsMono.woff2",
   weight: "100 800",
   variable: "--font-mono",
   preload: false,
