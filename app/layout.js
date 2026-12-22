@@ -11,9 +11,9 @@ const ovo = Ovo({
 });
 
 export const metadata = {
-  title: "Mohanad Hisham | Front-End Developer (React, Next.js)",
+  title: "Mohanad Hisham | Full-Stack Developer (React, Next.js, Node.js)",
   description:
-    "Portfolio of Mohanad Hisham, a front-end developer in Cairo, Egypt, building responsive React and Next.js web applications.",
+    "Portfolio of Mohanad Hisham, a full-stack developer in Cairo, Egypt, building web applications with React, Next.js, Node.js and MongoDB.",
 };
 
 export default function RootLayout({ children }) {

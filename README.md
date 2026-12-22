@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Mohanad Hisham | Portfolio
 
-## Getting Started
+My personal portfolio site. It introduces me as a full-stack web developer in Cairo, Egypt, lists my skills and services, links each of my projects with its live demo and source code, and lets visitors download my CV or send me a message.
 
-First, run the development server:
+**Live site:** https://portfolio-puce-tau-26.vercel.app
+
+## Features
+
+- **Projects section:** each project card shows what it does, its tech stack, a live demo link and a link to its GitHub repository.
+- **Light and dark mode:** follows the visitor's system setting and remembers their choice.
+- **Contact form:** messages are delivered by email through [Web3Forms](https://web3forms.com).
+- **CV download:** the latest CV as a PDF from the header.
+- **Responsive layout:** mobile side menu and layouts for phone, tablet and desktop.
+
+## Tech stack
+
+- Next.js (App Router) and React
+- Tailwind CSS
+- Deployed on Vercel
+
+## Projects shown
+
+| Project | What it is | Stack | Code |
+| --- | --- | --- | --- |
+| TrendLama | Clothing store with filters, cart and checkout | Next.js, TypeScript, Tailwind CSS, Zustand, Zod | [trendlama-shop](https://github.com/Mohand-Hisham/trendlama-shop) |
+| Mavens Solution | Lead-generation site with an email contact form | React, TypeScript, Vite, Tailwind CSS, Supabase | [Mavens-solution](https://github.com/Mohand-Hisham/Mavens-solution) |
+| PrimeWheels | Electric car catalog with search, filters and compare | React, TypeScript, TanStack Start, Tailwind CSS | [prime-wheels](https://github.com/Mohand-Hisham/prime-wheels) |
+| Project Management | Task tracking app with CRUD and state management | React | |
+
+## Run it locally
 
 ```bash
+git clone https://github.com/Mohand-Hisham/Portfolio.git
+cd Portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/page.js`: the single page and the light and dark mode logic
+- `app/components/`: the sections (NavBar, Header, About, Services, Work, Contact, Footer)
+- `assets/assets.js`: images, project data, services and skills
+- `public/`: project screenshots and the CV PDF
 
-## Learn More
+## Contact
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [Mohand-Hisham](https://github.com/Mohand-Hisham)
+- LinkedIn: [mohand-hisham](https://www.linkedin.com/in/mohand-hisham/)

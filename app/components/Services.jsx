@@ -8,8 +8,8 @@ const Services = () => {
       <h4 className="text-lg text-center font-Ovo">What I offer</h4>
       <h2 className=" w-full text-5xl text-center font-Ovo">My services</h2>
       <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
-        Front-end developer passionate about building beautiful, responsive
-        websites. Committed to clean code and modern web standards.
+        Full-stack developer passionate about building beautiful, responsive
+        websites and the APIs behind them. Committed to clean code and modern web standards.
       </p>
       <div className="grid grid-cols-auto gap-6 my-10">
         {serviceData.map(({ icon, title, description, link }, index) => (

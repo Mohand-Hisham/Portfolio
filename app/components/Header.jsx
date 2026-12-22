@@ -15,10 +15,10 @@ const Header = ({ isDarkMode }) => {
       </h3>
 
       <h1 className="text-3xl sm:text-6xl lg:text-[66px] font-Ovo">
-        Front-end web developer based in Egypt.
+        Full-stack web developer based in Egypt.
       </h1>
       <p className="max-w-2xl mx-auto font-Ovo">
-        I'm a front-end web developer from Cairo, Egypt, building responsive React and Next.js applications.
+        I'm a full-stack web developer from Cairo, Egypt, building applications with React, Next.js, Node.js and MongoDB.
       </p>
 
       <div className="flex flex-column sm:flex-row items-center gap-4 mt-4">

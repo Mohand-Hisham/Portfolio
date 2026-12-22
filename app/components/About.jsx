@@ -19,8 +19,8 @@ const About = ({ isDarkMode }) => {
           </div>
           <div className="flex-1">
             <p className="mb-10 font-Ovo max-w-2xl">
-              A passionate and highly motivated Frontend Developer specializing
-              in React.js, Next.js, and modern JavaScript. With a strong
+              A passionate and highly motivated Full-Stack Developer specializing
+              in React.js, Next.js, Node.js, and modern JavaScript. With a strong
               foundation in HTML5, CSS3, and responsive design, I thrive on
               turning ideas into pixel-perfect, user-friendly applications. I
               may be new to the professional field, but my personal projects
