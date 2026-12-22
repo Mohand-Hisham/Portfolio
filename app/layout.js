@@ -1,13 +1,15 @@
-import { Outfit, Ovo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Bundled so builds don't depend on Google Fonts.
+const outfit = localFont({
+  src: "./fonts/Outfit.woff2",
+  weight: "100 900",
 });
-const ovo = Ovo({
-  subsets: ["latin"],
-  weight: ["400"],
+const ovo = localFont({
+  src: "./fonts/Ovo.woff2",
+  weight: "400",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata = {
