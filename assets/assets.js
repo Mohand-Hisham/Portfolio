@@ -114,7 +114,7 @@ export const workData = [
     title: "AI Resume Analyzer",
     description:
       "Scores a CV against a real job, tailors it, and builds ATS-ready CVs.",
-    stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Puter.js"],
+    stack: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Firebase"],
     bgImage: "/resume-analyzer.png",
     link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
