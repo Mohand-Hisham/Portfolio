@@ -43,7 +43,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
           <Image
             src={isDarkMode ? assets.logo_dark : assets.logo}
             className="w-28 cursor-pointer mr-14 mix-blend-multiply dark:mix-blend-normal"
-            alt="Logo"
+            alt="Mohanad Hisham, back to top"
           />
         </a>
 
@@ -55,12 +55,12 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
           </li>
           <li>
             <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
-              My work
+              Work
             </a>
           </li>
           <li>
             <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
-              About me
+              About
             </a>
           </li>
           <li>
@@ -118,12 +118,12 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
           </li>
           <li onClick={closeMenu}>
             <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
-              My work
+              Work
             </a>
           </li>
           <li onClick={closeMenu}>
             <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
-              About me
+              About
             </a>
           </li>
           <li onClick={closeMenu}>

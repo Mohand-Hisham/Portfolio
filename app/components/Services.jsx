@@ -2,11 +2,10 @@ import { serviceData } from "@/assets/assets";
 
 const Services = () => (
   <section id="services" className="section bg-band">
-    <h2 className="heading">What I can do for you</h2>
+    <h2 className="heading">What I can build for you</h2>
     <p className="mt-4 max-w-xl text-lg text-muted">
-      Full-stack developer passionate about building beautiful, responsive
-      websites and the APIs behind them. Committed to clean code and modern web
-      standards.
+      Each of these is something you can already try in one of the projects
+      above.
     </p>
     <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
       {serviceData.map(({ title, description }) => (

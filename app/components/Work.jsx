@@ -54,6 +54,7 @@ const Project = ({ project, large }) => {
         <p className={`mt-2 text-muted ${large ? "lg:text-lg" : ""}`}>
           {project.description}
         </p>
+        <p className={`mt-3 ${large ? "lg:text-lg" : ""}`}>{project.decision}</p>
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
           {project.stack.map((tech) => (
             <li

@@ -68,8 +68,8 @@ const HeroLayer = ({ xray = false, source, onKeyboardFocus }) => {
         <div>
           <p className={`relative max-w-md text-lg ${solid}`}>
             {xray && <Tag>p</Tag>}
-            Full-stack web developer working with React, Next.js, Node.js and
-            MongoDB.
+            Full-stack developer working in React, Next.js and TypeScript, from
+            the interface to the API and the database.
           </p>
           <div className="relative mt-7 flex flex-wrap gap-3">
             <Link
@@ -82,7 +82,7 @@ const HeroLayer = ({ xray = false, source, onKeyboardFocus }) => {
               {...link({ href: "/Mohanad-Hisham-CV.pdf", download: true })}
               className={`btn ${xray ? solid : "btn-line"}`}
             >
-              My resume
+              Download CV
             </Link>
             {xray && (
               <span className="absolute left-0 top-full mt-2 bg-ink px-1.5 py-1 font-code text-[11px] leading-snug text-canvas">

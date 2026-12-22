@@ -41,3 +41,18 @@ shadows: sections are separated by color and thin lines.
 
 Add it to `workData` in `assets/assets.js` with a `flow`: where a request starts,
 then one row per path. Only describe what the project really does.
+
+## Second concept: build replay (`/v2`, test version)
+
+A page that builds itself from its data, one piece of CSS at a time. The order
+and the CSS live in `app/(replay)/v2/steps.js`; the player only switches those
+pieces on and off, so the code it shows is the code that is running.
+
+Its look is adapted from the
+[Figma-inspired design file](https://getdesign.md/figma/design-md): white page,
+large light headings, black pills, one pastel block per project. Magenta is for
+the timeline and button hover only.
+
+The two concepts have separate root layouts, `app/(xray)` and `app/(replay)`, so
+neither one's CSS reaches the other. **Before going live, keep one and delete the
+other folder.** Text and project data are shared through `assets/assets.js`.

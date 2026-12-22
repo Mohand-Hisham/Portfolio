@@ -19,6 +19,10 @@
 }
 
 @layer base {
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;

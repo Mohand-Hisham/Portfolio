@@ -1,21 +1,7 @@
-import { useState } from "react";
+import useContactForm from "./useContactForm";
 
 const Contact = () => {
-  const [result, setResult] = useState("");
-
-  const onSubmit = async (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.target);
-    formData.append("access_key", "1c1892b9-74bf-4f41-99ce-57bbfd93dcf5");
-
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await response.json();
-    setResult(data.success ? "Success!" : "Error");
-  };
+  const { onSubmit, isSending, message } = useContactForm();
 
   return (
     <section
@@ -23,10 +9,10 @@ const Contact = () => {
       className="section grid gap-12 lg:grid-cols-2 lg:gap-20"
     >
       <div>
-        <h2 className="heading">Let&apos;s talk about your project</h2>
+        <h2 className="heading">Hiring, or have a project in mind?</h2>
         <p className="mt-4 max-w-md text-lg text-muted">
-          I&apos;d love to hear from you! If you have any questions, comments or
-          feedback, please use the form, or email me directly.
+          Tell me what you&apos;re working on and what you need. The form goes
+          straight to my inbox, or you can email me.
         </p>
         <a
           href="mailto:mohandhisham4@gmail.com"
@@ -61,13 +47,17 @@ const Contact = () => {
         </div>
         <label className="grid gap-2 font-medium">
           Message
-          <textarea rows="6" name="message" className="field" />
+          <textarea rows="6" name="message" required className="field" />
         </label>
         <div className="flex items-center gap-5">
-          <button type="submit" className="btn btn-solid">
-            Send message
+          <button
+            type="submit"
+            disabled={isSending}
+            className="btn btn-solid shrink-0"
+          >
+            {isSending ? "Sending" : "Send message"}
           </button>
-          <p role="status">{result}</p>
+          <p role="status">{message}</p>
         </div>
       </form>
     </section>

@@ -6,7 +6,7 @@ const Footers = ({ isDarkMode }) => (
     <div className="flex flex-col gap-6 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between">
       <Image
         src={isDarkMode ? assets.logo_dark : assets.logo}
-        alt="Mohanad"
+        alt="Mohanad Hisham"
         className="w-28 mix-blend-multiply dark:mix-blend-normal"
       />
       <p className="text-sm text-muted">

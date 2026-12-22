@@ -13,16 +13,20 @@ const About = () => (
       className="w-full max-w-sm rounded-frame lg:max-w-none"
     />
     <div>
-      <h2 className="heading">About me</h2>
-      <p className="mt-6 max-w-2xl text-lg text-muted">
-        A passionate and highly motivated Full-Stack Developer specializing in
-        React.js, Next.js, Node.js, and modern JavaScript. With a strong
-        foundation in HTML5, CSS3, and responsive design, I thrive on turning
-        ideas into pixel-perfect, user-friendly applications. I may be new to
-        the professional field, but my personal projects demonstrate a
-        commitment to clean code, state management with Redux, and continuous
-        learning. Eager to contribute my skills and grow with a dynamic team.
-      </p>
+      <h2 className="heading">About</h2>
+      <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted">
+        <p>
+          I&apos;m a full-stack developer in Cairo with a computer science
+          degree from Ain Shams University. I build web apps end to end: the
+          screens people use, the server routes behind them and the rules that
+          keep their data private.
+        </p>
+        <p>
+          I&apos;m looking for a full-stack role. Every
+          project on this page is live and its code is public, so you can judge
+          the work yourself.
+        </p>
+      </div>
       <dl className="mt-10 max-w-2xl border-t border-line">
         {infoList.map(({ title, description }) => (
           <div
