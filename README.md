@@ -6,6 +6,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 
 ## Features
 
+- **X-ray first screen:** a lens follows the cursor (or a finger on touch screens) and shows what is behind the page: the hero's real source code and how a request travels through the AI Resume Analyzer.
 - **Projects section:** each project card shows what it does, its tech stack, a live demo link and a link to its GitHub repository.
 - **Light and dark mode:** follows the visitor's system setting and remembers their choice.
 - **Contact form:** messages are delivered by email through [Web3Forms](https://web3forms.com).
@@ -16,6 +17,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 
 - Next.js (App Router) and React
 - Tailwind CSS
+- Motion for the X-ray lens
 - Deployed on Vercel
 
 ## Projects shown
@@ -40,7 +42,9 @@ Then open http://localhost:3000.
 
 ## Project structure
 
-- `app/page.js`: the single page and the light and dark mode logic
+- `app/page.js`: loads the hero source code for the X-ray lens
+- `app/components/Home.jsx`: the single page and the light and dark mode logic
+- `app/components/Header.jsx`, `HeroLayer.jsx`: the lens, and the layout it reveals
 - `app/components/`: the sections (NavBar, Header, About, Services, Work, Contact, Footer)
 - `assets/assets.js`: images, project data, services and skills
 - `public/`: project screenshots and the CV PDF

@@ -6,6 +6,48 @@
   font-family: Outfit;
 }
 
+/* The hero's X-ray layer always wears the opposite theme to the page. */
+.hero-surface,
+.dark .hero-xray {
+  --hero-bg: #ffffff;
+  --hero-ink: #11001f;
+  --hero-accent: #d0103f;
+}
+
+.dark .hero-surface,
+.hero-xray {
+  --hero-bg: #11001f;
+  --hero-ink: #ffffff;
+  --hero-accent: #ff6b8f;
+}
+
+.dark .hero-xray {
+  --hero-bg: #efe6ff;
+}
+
+.hero-surface,
+.hero-xray {
+  background-color: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+.hero-outline {
+  color: var(--hero-bg);
+  -webkit-text-stroke: 2.5px var(--hero-ink);
+  paint-order: stroke fill;
+}
+
 /* .dark {
   background-color: red !important;
 } */
+
+/* The lens follows a mouse; touch screens get a grip to drag it with. */
+.lens-grip {
+  display: none;
+}
+
+@media (hover: none) {
+  .lens-grip {
+    display: flex;
+  }
+}

@@ -12,6 +12,13 @@ const ovo = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+const mono = localFont({
+  src: "./fonts/JetBrainsMono.woff2",
+  weight: "100 800",
+  variable: "--font-mono",
+  preload: false,
+});
+
 export const metadata = {
   title: "Mohanad Hisham | Full-Stack Developer (React, Next.js, Node.js)",
   description:
@@ -22,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth dark">
       <body
-        className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
+        className={`${outfit.className} ${ovo.className} ${mono.variable} antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
       >
         {children}
       </body>

@@ -15,6 +15,7 @@ module.exports = {
       fontFamily: {
         Outfit: ["Outfit", "sans-serif"],
         Ovo: ["Ovo", "serif"],
+        code: ["var(--font-mono)", "monospace"],
       },
       boxShadow: {
         black: "4px 4px 0 #000",

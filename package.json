@@ -11,6 +11,7 @@
   "dependencies": {
     "@netlify/next": "^1.4.9",
     "@tailwindcss/vite": "^4.1.17",
+    "motion": "^15.0.3",
     "next": "16.0.10",
     "puppeteer": "^24.31.0",
     "react": "^19.2.1",

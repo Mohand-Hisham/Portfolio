@@ -1,46 +1,13 @@
-"use client";
-import NavBar from "./components/NavBar";
-import Header from "./components/Header";
-import About from "./components/About";
-import Services from "./components/Services";
-import Work from "./components/Work";
-import Contact from "./components/Contact";
-import Footers from "./components/Footers";
-import { useEffect, useState } from "react";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import Home from "./components/Home";
 
-export default function Home() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  useEffect(() => {
-    if (
-      localStorage.theme === "dark" ||
-      (!("theme" in localStorage) &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches)
-    ) {
-      setIsDarkMode(true);
-    } else {
-      setIsDarkMode(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.theme = "dark";
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.theme = "";
-    }
-  }, [isDarkMode]);
-  return (
-    <>
-      <NavBar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
-      <Header isDarkMode={isDarkMode} />
-      <About isDarkMode={isDarkMode} />
-      <Services isDarkMode={isDarkMode} />
-      <Work isDarkMode={isDarkMode} />
-      <Contact isDarkMode={isDarkMode} />
-      <Footers isDarkMode={isDarkMode} />
-    </>
+// The hero's X-ray lens shows the hero's own source code. The page is static,
+// so this file is read once, at build time.
+export default async function Page() {
+  const heroSource = await readFile(
+    path.join(process.cwd(), "app/components/Header.jsx"),
+    "utf8",
   );
+  return <Home heroSource={heroSource} />;
 }

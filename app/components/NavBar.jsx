@@ -42,13 +42,11 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
         />
       </div>
       <nav
-        className={`px-5 lg:px-8 xl:px-[8%] flex justify-between items-center w-full fixed z-50 ${
-          isScroll
-            ? "bg-white bg-opacity-50 backdrop-blur-lg shadow-sm dark:bg-darkTheme dark:shadow-white/20"
-            : ""
+        className={`px-5 lg:px-8 xl:px-[8%] h-[72px] flex justify-between items-center w-full fixed top-0 z-50 bg-white dark:bg-darkTheme ${
+          isScroll ? "shadow-sm dark:shadow-white/20" : ""
         }`}
       >
-        <a href="top">
+        <a href="#top">
           <Image
             src={isDarkMode ? assets.logo_dark : assets.logo}
             className="w-28 cursor-pointer mr-14"
@@ -57,12 +55,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
         </a>
 
         <ul
-          className={`hidden md:flex gap-6 lg:gap-8 items-center rounded-full px-12 py-3  shadow-sm bg-opacity-50
-            ${
-              isScroll
-                ? ""
-                : "bg-white shadow-sm bg-opacity-50 dark:border dark:border-white/50 dark:bg-transparent"
-            }`}
+          className="hidden md:flex gap-6 lg:gap-8 items-center"
         >
           <li>
             <a className="font-Ovo" href="#top">
