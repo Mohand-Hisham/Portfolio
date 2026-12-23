@@ -3,19 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --canvas: #ffffff;
-  --band: #f5f3fa;
-  --ink: #1f1633;
-  --muted: #5c5470;
-  --line: #cfcfdb;
+  --canvas: #ececef;
+  --band: #e2e2e6;
+  --ink: #131316;
+  --muted: #55555e;
+  --line: #c9c9d0;
+  --accent: #dd224d;
 }
 
 .dark {
-  --canvas: #1f1633;
-  --band: #150f23;
-  --ink: #ffffff;
-  --muted: #bdb8c0;
-  --line: #4a3f73;
+  --canvas: #0b0b0e;
+  --band: #15151a;
+  --ink: #f3f2f0;
+  --muted: #a3a2ab;
+  --line: #2c2c34;
 }
 
 @layer base {
@@ -31,63 +32,36 @@
 
 @layer components {
   .wrap {
-    @apply px-5 lg:px-8 xl:px-[8%];
+    @apply px-5 lg:px-10 2xl:px-[8%];
   }
 
   .section {
-    @apply wrap scroll-mt-[72px] py-20 lg:py-28;
+    @apply wrap scroll-mt-[72px] py-20 lg:py-32;
   }
 
   .heading {
-    @apply font-display font-extrabold text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.05] tracking-[-0.02em] [text-wrap:balance];
-    font-stretch: 88%;
+    @apply text-[clamp(2.1rem,4.4vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance];
+    font-stretch: 110%;
   }
 
   .btn {
-    @apply inline-flex h-12 items-center justify-center rounded-btn border border-ink px-5 text-sm font-bold uppercase leading-none tracking-[0.2px] transition-colors;
+    @apply inline-flex h-12 items-center justify-center rounded-btn px-5 font-medium leading-none transition-colors;
   }
 
+  /* Red marks the one thing to press. */
   .btn-solid {
-    @apply bg-ink text-canvas hover:bg-transparent hover:text-ink;
+    @apply bg-accent text-white hover:bg-[#c21a41];
   }
 
   .btn-line {
-    @apply hover:bg-ink hover:text-canvas;
+    @apply border border-line hover:border-ink;
   }
 
-  /* Lime is reserved for the X-ray, so this is the only lime button. */
-  .btn-xray {
-    @apply inline-flex h-11 items-center justify-center rounded-btn bg-xray px-4 text-sm font-bold uppercase leading-none tracking-[0.2px] text-xray-ink transition-colors hover:bg-[#d3f77a];
+  .link {
+    @apply py-2 font-medium underline decoration-line underline-offset-[6px] transition-colors hover:decoration-ink;
   }
 
   .field {
-    @apply w-full rounded-field border border-[#8d87a0] bg-white px-3 py-3 text-base leading-normal text-xray-ink;
-  }
-
-  /* Everything inside the X-ray uses one palette, in both themes. */
-  .xray {
-    --canvas: #c2ef4e;
-    --band: #c2ef4e;
-    --ink: #1f1633;
-    --muted: #1f1633;
-    --line: #1f1633;
-    @apply bg-canvas text-ink;
-  }
-
-  .outline-text {
-    color: var(--canvas);
-    -webkit-text-stroke: 2.5px var(--ink);
-    paint-order: stroke fill;
-  }
-
-  /* The lens follows a mouse; touch screens get a grip to drag it with. */
-  .lens-grip {
-    display: none;
-  }
-}
-
-@media (hover: none) {
-  .lens-grip {
-    display: flex;
+    @apply w-full rounded-btn border border-line bg-band px-3.5 py-3 text-base leading-normal text-ink;
   }
 }

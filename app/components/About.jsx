@@ -10,7 +10,7 @@ const About = () => (
       src={assets.user_image}
       alt="Mohanad Hisham"
       sizes="(min-width: 1024px) 33vw, 100vw"
-      className="w-full max-w-sm rounded-frame lg:max-w-none"
+      className="aspect-[4/5] w-full max-w-sm rounded-frame object-cover object-[35%_0%] lg:max-w-none"
     />
     <div>
       <h2 className="heading">About</h2>
@@ -44,7 +44,7 @@ const About = () => (
               {toolsData.map(({ name, icon }) => (
                 <li
                   key={name}
-                  className="flex h-11 w-11 items-center justify-center rounded-btn bg-white ring-1 ring-line"
+                  className="flex h-11 w-11 items-center justify-center rounded-btn bg-white"
                 >
                   <Image src={icon} alt={name} title={name} className="w-6" />
                 </li>

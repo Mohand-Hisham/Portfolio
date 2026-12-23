@@ -6,7 +6,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="section grid gap-12 lg:grid-cols-2 lg:gap-20"
+      className="section border-t border-line grid gap-12 lg:grid-cols-2 lg:gap-20"
     >
       <div>
         <h2 className="heading">Hiring, or have a project in mind?</h2>
@@ -16,7 +16,7 @@ const Contact = () => {
         </p>
         <a
           href="mailto:mohandhisham4@gmail.com"
-          className="mt-6 inline-block py-2 text-lg font-medium underline underline-offset-4 hover:decoration-2"
+          className="link mt-6 inline-block text-lg"
         >
           mohandhisham4@gmail.com
         </a>

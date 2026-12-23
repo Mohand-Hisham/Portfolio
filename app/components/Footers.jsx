@@ -18,7 +18,7 @@ const Footers = ({ isDarkMode }) => (
             href="https://github.com/Mohand-Hisham"
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2 underline-offset-4 hover:underline"
+            className="py-2 text-muted transition-colors hover:text-ink"
           >
             GitHub
           </a>
@@ -28,7 +28,7 @@ const Footers = ({ isDarkMode }) => (
             href="https://www.linkedin.com/in/mohand-hisham/"
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2 underline-offset-4 hover:underline"
+            className="py-2 text-muted transition-colors hover:text-ink"
           >
             LinkedIn
           </a>

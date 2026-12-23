@@ -49,34 +49,29 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
 
         <ul className="hidden md:flex gap-6 lg:gap-8 items-center">
           <li>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#top">
-              Home
-            </a>
-          </li>
-          <li>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#work">
               Work
             </a>
           </li>
           <li>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#services">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#services">
               Services
             </a>
           </li>
           <li>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#contact">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#about">
+              About
+            </a>
+          </li>
+          <li>
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#contact">
               Contact
             </a>
           </li>
         </ul>
 
         <div className="flex gap-4">
-          <button onClick={() => setIsDarkMode((prev) => !prev)}>
+          <button onClick={() => setIsDarkMode(!isDarkMode)}>
             <Image
               src={isDarkMode ? assets.sun_icon : assets.moon_icon}
               className="w-6"
@@ -112,27 +107,22 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
             />
           </div>
           <li onClick={closeMenu}>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#top">
-              Home
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#work">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#work">
               Work
             </a>
           </li>
           <li onClick={closeMenu}>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#about">
-              About
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#services">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#services">
               Services
             </a>
           </li>
           <li onClick={closeMenu}>
-            <a className="py-2 font-medium underline-offset-4 hover:underline" href="#contact">
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#about">
+              About
+            </a>
+          </li>
+          <li onClick={closeMenu}>
+            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#contact">
               Contact
             </a>
           </li>

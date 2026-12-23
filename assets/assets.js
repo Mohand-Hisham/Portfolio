@@ -34,7 +34,9 @@ export const assets = {
 
 export const workData = [
   {
+    id: "resume",
     title: "AI Resume Analyzer",
+    screen: "/screens-resume.webp",
     description:
       "Job seekers compare their CV with a real job posting, accept or reject each suggested edit, and export a clean PDF or Word file.",
     decision:
@@ -43,7 +45,7 @@ export const workData = [
     bgImage: "/resume-analyzer.png",
     link: "https://ai-resume-analyzer-three-pearl.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/ai-resume-analyzer",
-    // Shown by the X-ray. Facts come from the project README.
+    // Shown by "How it works". Facts come from the project README.
     flow: {
       start: ["Browser", "React Router, Zustand"],
       paths: [
@@ -54,7 +56,9 @@ export const workData = [
     },
   },
   {
+    id: "trendlama",
     title: "TrendLama",
+    screen: "/screens-trendlama.webp",
     description:
       "Shoppers search 230 products, log in with email or Google, and find their orders in their account. The payment is a demo.",
     decision:
@@ -63,7 +67,7 @@ export const workData = [
     bgImage: "/trendlama-shop.png",
     link: "https://trendlama-shop.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/trendlama-shop",
-    // Shown by the X-ray. Facts come from the project README.
+    // Shown by "How it works". Facts come from the project README.
     flow: {
       start: ["Shopper", "Next.js pages"],
       paths: [
@@ -74,7 +78,9 @@ export const workData = [
     },
   },
   {
+    id: "mavens",
     title: "Mavens Solution",
+    screen: "/screens-mavens.webp",
     description:
       "Contractors read how a lead-generation company works and send their details. The team gets each message by email.",
     decision:
@@ -83,7 +89,7 @@ export const workData = [
     bgImage: "/Mavens.png",
     link: "https://mavens-solution.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/Mavens-solution",
-    // Shown by the X-ray. Facts come from the project README.
+    // Shown by "How it works". Facts come from the project README.
     flow: {
       start: ["Contact form", "checked in the browser"],
       paths: [
@@ -92,7 +98,9 @@ export const workData = [
     },
   },
   {
+    id: "primewheels",
     title: "PrimeWheels",
+    screen: "/screens-primewheels.webp",
     description:
       "Visitors search and filter electric cars, save favorites and compare models side by side.",
     decision:
@@ -101,7 +109,7 @@ export const workData = [
     bgImage: "/KIENTIC.png",
     link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
     repo: "https://github.com/Mohand-Hisham/prime-wheels",
-    // Shown by the X-ray. Facts come from the project README.
+    // Shown by "How it works". Facts come from the project README.
     flow: {
       start: ["Visitor", "React 19 pages"],
       paths: [
