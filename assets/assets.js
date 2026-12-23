@@ -80,7 +80,7 @@ export const workData = [
     decision:
       "The form posts to a Supabase Edge Function, so the email key never reaches the browser.",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-    bgImage: "/Mavens.png",
+    bgImage: "/mavens-solution.png",
     link: "https://mavens-solution.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/Mavens-solution",
     // Shown by the X-ray. Facts come from the project README.
