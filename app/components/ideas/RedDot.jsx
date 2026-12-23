@@ -109,7 +109,8 @@ const makeGuide = (path, corners) => {
 
 /* ---------- The stops ---------- */
 
-// Things in a stop light up one after the other. `at` is when, from 0 to 1.
+// Things in a stop light up one after the other. `at` is when: from 0 to 1 on
+// the way through the panel, or "level" for when the dot is at the same height.
 const Lit = ({ as: Tag = "div", at, className = "", children, ...rest }) => (
   <Tag data-at={at} className={`lit ${className}`} {...rest}>
     {children}
@@ -272,12 +273,12 @@ const Stop = ({ id, title, text, names, Panel, note, isTurned }) => (
       <h3 className="text-3xl font-semibold leading-tight tracking-[-0.025em] lg:text-5xl">{title}</h3>
       <p className="mt-3 max-w-lg text-muted lg:mt-5 lg:text-xl lg:leading-relaxed">{text}</p>
       <ul className="mt-6 lg:mt-9">
-        {names.map((name, i) => (
+        {names.map((name) => (
           <Lit
             as="li"
             key={name}
-            at={0.04 + i * 0.09}
-            className="grid grid-cols-[9rem_1fr] items-baseline gap-4 border-t border-line py-2.5 lg:grid-cols-[12rem_1fr] lg:py-3"
+            at="level"
+            className="!duration-150 grid grid-cols-[9rem_1fr] items-baseline gap-4 border-t border-line py-2.5 lg:grid-cols-[12rem_1fr] lg:py-3"
           >
             <span className="font-semibold lg:text-xl">{name}</span>
             <span className="text-sm lg:text-base">{usedIn(tools.find((tool) => tool.name === name))}</span>
@@ -466,6 +467,11 @@ const RedDot = ({ children }) => {
       guide = makeGuide(line.current, corners);
       line.current.style.strokeDasharray = guide.total;
       marks = lights.map((element) => {
+        // A tool lights up when the dot is level with its name.
+        if (element.dataset.at === "level") {
+          const rect = element.getBoundingClientRect();
+          return { element, from: guide.toLength((rect.top + rect.bottom) / 2 - top - DOT) };
+        }
         const stop = element.closest("[data-stop]");
         const place = stop?.querySelector("[data-place]") ?? element;
         const rect = place.getBoundingClientRect();
