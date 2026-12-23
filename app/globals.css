@@ -110,3 +110,162 @@
     @apply scale-100 opacity-100;
   }
 }
+
+/* Idea 2: thick cards, and the letter. They keep their colours in both themes. */
+@layer components {
+  .arrive {
+    animation: arrive 450ms 250ms both cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .slab {
+    --edge: #44444f;
+    @apply rounded-[14px] p-6 lg:p-7;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 7px 0 var(--edge), 0 22px 30px -8px rgb(0 0 0 / 0.45);
+  }
+
+  .slab-dark {
+    --edge: #0f0f14;
+    @apply bg-[#30303a] text-[#f3f2f0];
+  }
+
+  .slab-light {
+    --edge: #a9aab2;
+    @apply bg-[#f3f2f0] text-[#131316];
+  }
+
+  .slab-grey {
+    --edge: #6d6d78;
+    @apply bg-[#9a9aa5] text-[#0b0b0e];
+  }
+
+  .paper {
+    @apply bg-[#f3f2f0] text-[#131316];
+    color-scheme: light;
+    box-shadow: 0 24px 40px -14px rgb(0 0 0 / 0.4);
+  }
+
+  .paper :focus-visible {
+    outline-color: #131316;
+  }
+
+  .ruled {
+    @apply block w-full resize-none rounded-none bg-transparent text-lg text-[#131316] outline-offset-8 placeholder:text-[#6c6c76];
+    line-height: 2.5rem;
+    background-image: linear-gradient(transparent calc(2.5rem - 1px), #b9b9c2 calc(2.5rem - 1px));
+    background-size: 100% 2.5rem;
+    background-attachment: local;
+  }
+
+  .written {
+    @apply mt-1 block h-11 w-full rounded-none border-b border-[#8b8b95] bg-transparent text-lg font-normal text-[#131316];
+  }
+
+  .stamp {
+    @apply block h-24 w-20 bg-white p-1.5;
+    --hole: radial-gradient(circle at center, transparent 2.6px, #000 3px);
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+    mask: linear-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, var(--hole) -4px -4px / 8px 8px;
+  }
+
+  .postmark {
+    @apply pointer-events-none absolute -left-[5.2rem] top-2 w-32 opacity-0;
+    fill: none;
+    stroke: #dd224d;
+    stroke-width: 2.2;
+  }
+
+  .postmark text {
+    fill: #dd224d;
+    stroke: none;
+    font: 700 11px var(--font-archivo);
+  }
+
+  .leaving {
+    @apply pointer-events-none absolute inset-0;
+    transform-style: preserve-3d;
+    animation: fly 1000ms 2250ms both cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+
+  .fold {
+    @apply absolute inset-x-0 h-[33.4%];
+    backface-visibility: visible;
+  }
+
+  .fold-top {
+    @apply top-0 origin-bottom rounded-t-[6px];
+    background: #e7e6e3;
+    animation: fold-down 520ms 100ms both ease-in-out;
+  }
+
+  .fold-middle {
+    @apply top-[33.3%];
+  }
+
+  .fold-bottom {
+    @apply bottom-0 origin-top rounded-b-[6px];
+    background: #ecebe8;
+    animation: fold-up 520ms 480ms both ease-in-out;
+  }
+
+  .envelope {
+    @apply absolute inset-x-0 top-[33.3%] flex h-[33.4%] min-h-36 items-center justify-between rounded-[6px] px-6 sm:px-10;
+    transform: translateZ(4px);
+    animation: turn-over 480ms 1000ms both ease-out;
+  }
+
+  .postmark.is-on {
+    animation: press 260ms 1750ms both cubic-bezier(0.3, 0, 0.3, 1.5);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fold-down {
+  to {
+    transform: translateZ(2px) rotateX(-180deg);
+  }
+}
+
+@keyframes fold-up {
+  to {
+    transform: translateZ(3px) rotateX(180deg);
+  }
+}
+
+@keyframes turn-over {
+  from {
+    transform: translateZ(4px) rotateX(90deg);
+  }
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(2) rotate(-14deg);
+  }
+  to {
+    opacity: 0.9;
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes fly {
+  30% {
+    transform: translate(-6%, 6%) rotate(3deg);
+  }
+  to {
+    transform: translate(120%, -160%) rotate(-24deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive {
+    animation: none;
+  }
+}

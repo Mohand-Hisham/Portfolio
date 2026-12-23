@@ -23,7 +23,7 @@ const roundedRect = (width, height, round) => {
 };
 
 /** A flat picture. `area` is the part of the picture it shows, from 0 to 1. */
-const makeFace = (width, height, round, [u, v, uSize, vSize] = [0, 0, 1, 1]) => {
+export const makeFace = (width, height, round, [u, v, uSize, vSize] = [0, 0, 1, 1]) => {
   const geometry = new THREE.ShapeGeometry(roundedRect(width, height, round), 12);
   const { position, uv } = geometry.attributes;
   for (let i = 0; i < position.count; i++) {
@@ -37,8 +37,7 @@ const makeFace = (width, height, round, [u, v, uSize, vSize] = [0, 0, 1, 1]) => 
   return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ toneMapped: false }));
 };
 
-const makeBody = (width, height, round, thick, material) => {
-  const bevel = 0.006;
+export const makeBody = (width, height, round, thick, material, bevel = 0.006) => {
   const geometry = new THREE.ExtrudeGeometry(
     roundedRect(width - bevel * 2, height - bevel * 2, round - bevel),
     { depth: thick - bevel * 2, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 12 },
