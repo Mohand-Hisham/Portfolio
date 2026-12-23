@@ -50,7 +50,7 @@ const isStacked = () => window.innerWidth < 1024;
 const TEXT = [335, 215];
 
 // A dark studio with soft lights, for the edges.
-export const makeStudio = (renderer) => {
+const makeStudio = (renderer) => {
   const studio = new THREE.Scene();
   studio.background = new THREE.Color("#0a0a0d");
   const light = (color, power, size, position) => {

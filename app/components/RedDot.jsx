@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
-import useContactForm from "../useContactForm";
-import { CV, EMAIL, tools } from "./facts";
+import useContactForm from "./useContactForm";
+
+const EMAIL = "mohandhisham4@gmail.com";
 
 const DOT = 7;
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
@@ -235,26 +236,43 @@ const Checks = () => (
   </ul>
 );
 
+// Next to each tool is what I do with it. Don't count or list the projects here:
+// the site shows some of my work, not all of it.
 const stops = [
   {
     id: "interface",
     title: "Interface",
     text: "Someone picks a size and presses Buy now. The page answers at once, on a phone or a wide monitor.",
-    names: ["React", "TypeScript", "Tailwind CSS", "Next.js", "Zustand"],
+    tools: [
+      ["React", "Interactive pages and apps"],
+      ["TypeScript", "Safer code, in the browser and on the server"],
+      ["Tailwind CSS", "Layouts for every screen"],
+      ["Next.js", "Pages and server in one app"],
+      ["Zustand", "What an app has to remember"],
+    ],
     Panel: Order,
   },
   {
     id: "server",
     title: "Server",
     text: "The browser sends what was picked, never the price. The server looks that up itself, so nobody can change it.",
-    names: ["Node.js", "Better Auth", "Zod", "Supabase", "Express"],
+    tools: [
+      ["Node.js", "Servers and APIs"],
+      ["Better Auth", "Accounts and sign-in"],
+      ["Zod", "Checking forms and requests"],
+      ["Supabase", "Server functions"],
+      ["Express", "REST APIs"],
+    ],
     Panel: Prices,
   },
   {
     id: "data",
     title: "Database",
     text: "One less in stock, one more order. Two people can never buy the same last one.",
-    names: ["MongoDB", "Firebase"],
+    tools: [
+      ["MongoDB", "Products, orders and accounts"],
+      ["Firebase", "Sign-in and private data"],
+    ],
     Panel: Saved,
     note: "Example numbers",
   },
@@ -262,18 +280,25 @@ const stops = [
     id: "checks",
     title: "Tools",
     text: "Before any of this reaches a visitor, it gets checked and put online.",
-    names: ["Vitest", "Git", "GitHub", "Vite", "Vercel", "Cloudflare"],
+    tools: [
+      ["Vitest", "Automated tests"],
+      ["Git", "The history of every change"],
+      ["GitHub", "Sharing my code"],
+      ["Vite", "Fast builds"],
+      ["Vercel", "Putting sites online"],
+      ["Cloudflare", "Running apps close to their visitors"],
+    ],
     Panel: Checks,
   },
 ];
 
-const Stop = ({ id, title, text, names, Panel, note, isTurned }) => (
+const Stop = ({ id, title, text, tools, Panel, note, isTurned }) => (
   <article data-stop={id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
     <div className={isTurned ? "lg:order-2" : ""}>
       <h3 className="text-3xl font-semibold leading-tight tracking-[-0.025em] lg:text-5xl">{title}</h3>
       <p className="mt-3 max-w-lg text-muted lg:mt-5 lg:text-xl lg:leading-relaxed">{text}</p>
       <ul className="mt-6 lg:mt-9">
-        {names.map((name) => (
+        {tools.map(([name, use]) => (
           <Lit
             as="li"
             key={name}
@@ -281,7 +306,7 @@ const Stop = ({ id, title, text, names, Panel, note, isTurned }) => (
             className="!duration-150 grid grid-cols-[9rem_1fr] items-baseline gap-4 border-t border-line py-2.5 lg:grid-cols-[12rem_1fr] lg:py-3"
           >
             <span className="font-semibold lg:text-xl">{name}</span>
-            <span className="text-sm lg:text-base">{tools.find((tool) => tool.name === name).use}</span>
+            <span className="text-sm lg:text-base">{use}</span>
           </Lit>
         ))}
       </ul>
@@ -318,7 +343,7 @@ const About = () => (
               <h3 className="text-3xl font-semibold leading-tight tracking-[-0.025em] lg:text-5xl">{title}</h3>
               <p className="mt-2 max-w-xl lg:mt-4 lg:text-xl lg:leading-relaxed">{text}</p>
               {i === story.length - 1 && (
-                <a href={CV} download className="btn btn-line mt-6 text-ink">
+                <a href="/Mohanad-Hisham-CV.pdf" download className="btn btn-line mt-6 text-ink">
                   Download CV
                 </a>
               )}

@@ -1,14 +1,7 @@
 import user_image from "./user-image.png";
-import vscode from "./vscode.png";
-import firebase from "./firebase.png";
-import github from "./github.png";
-import git from "./git.png";
-import mongodb from "./mongodb.png";
 import logo from "./logo.png";
 import logo_dark from "./logo_dark.png";
 import profile_img from "./profile-img.png";
-import moon_icon from "./moon_icon.png";
-import sun_icon from "./sun_icon.png";
 import menu_black from "./menu-black.png";
 import menu_white from "./menu-white.png";
 import close_black from "./close-black.png";
@@ -16,16 +9,9 @@ import close_white from "./close-white.png";
 
 export const assets = {
   user_image,
-  vscode,
-  firebase,
-  github,
-  git,
-  mongodb,
   logo,
   logo_dark,
   profile_img,
-  moon_icon,
-  sun_icon,
   menu_black,
   menu_white,
   close_black,
@@ -125,54 +111,4 @@ export const workData = [
   //   bgImage: "/work-3.png",
   //   link: "https://appie-mohandd.netlify.app/",
   // },
-];
-
-export const serviceData = [
-  {
-    title: "Web apps",
-    description:
-      "React and Next.js apps in TypeScript, from the first component to the live site.",
-  },
-  {
-    title: "APIs and data",
-    description:
-      "Server routes, sign-in and databases. In TrendLama they keep products, stock, orders and accounts in MongoDB.",
-  },
-  {
-    title: "Layouts for every screen",
-    description:
-      "One page that works on a phone, a tablet and a wide monitor, with a mouse, a finger or a keyboard.",
-  },
-  {
-    title: "Forms that work",
-    description:
-      "Clear errors, checked input and messages that arrive. Mavens Solution sends each one by email through a server function.",
-  },
-];
-
-export const infoList = [
-  {
-    title: "Front end",
-    description: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS",
-  },
-  {
-    title: "Back end",
-    description: "Node.js, Express, MongoDB, Firebase, Supabase",
-  },
-  {
-    title: "Education",
-    description: "BSc in Computer Science, Ain Shams University, 2025",
-  },
-  {
-    title: "Languages",
-    description: "Arabic (native), English (excellent)",
-  },
-];
-
-export const toolsData = [
-  { name: "VS Code", icon: assets.vscode },
-  { name: "Firebase", icon: assets.firebase },
-  { name: "MongoDB", icon: assets.mongodb },
-  { name: "GitHub", icon: assets.github },
-  { name: "Git", icon: assets.git },
 ];

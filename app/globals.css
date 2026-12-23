@@ -66,7 +66,7 @@
   }
 }
 
-/* Idea 1: things the red dot switches on when it passes. */
+/* Things the red dot switches on when it passes. */
 @layer components {
   .lit {
     @apply text-muted opacity-40 transition duration-500 data-[on]:text-ink data-[on]:opacity-100;
@@ -111,283 +111,27 @@
   }
 }
 
-/* Idea 2: thick cards, and the letter. They keep their colours in both themes. */
+/* The switch between dark and light: a disc with a light and a dark half. */
 @layer components {
-  .arrive {
-    animation: arrive 450ms 250ms both cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .slab {
-    --edge: #44444f;
-    @apply rounded-[14px] p-6 lg:p-7;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 7px 0 var(--edge), 0 22px 30px -8px rgb(0 0 0 / 0.45);
-  }
-
-  .slab-dark {
-    --edge: #0f0f14;
-    @apply bg-[#30303a] text-[#f3f2f0];
-  }
-
-  .slab-light {
-    --edge: #a9aab2;
-    @apply bg-[#f3f2f0] text-[#131316];
-  }
-
-  .slab-grey {
-    --edge: #6d6d78;
-    @apply bg-[#9a9aa5] text-[#0b0b0e];
-  }
-
-  .paper {
-    @apply bg-[#f3f2f0] text-[#131316];
-    color-scheme: light;
-    box-shadow: 0 24px 40px -14px rgb(0 0 0 / 0.4);
-  }
-
-  .paper :focus-visible {
-    outline-color: #131316;
-  }
-
-  .ruled {
-    @apply block w-full resize-none rounded-none bg-transparent text-lg text-[#131316] outline-offset-8 placeholder:text-[#6c6c76];
-    line-height: 2.5rem;
-    background-image: linear-gradient(transparent calc(2.5rem - 1px), #b9b9c2 calc(2.5rem - 1px));
-    background-size: 100% 2.5rem;
-    background-attachment: local;
-  }
-
-  .written {
-    @apply mt-1 block h-11 w-full rounded-none border-b border-[#8b8b95] bg-transparent text-lg font-normal text-[#131316];
-  }
-
-  .stamp {
-    @apply block h-24 w-20 bg-white p-1.5;
-    --hole: radial-gradient(circle at center, transparent 2.6px, #000 3px);
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
-    mask: linear-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, var(--hole) -4px -4px / 8px 8px;
-  }
-
-  .postmark {
-    @apply pointer-events-none absolute -left-[5.2rem] top-2 w-32 opacity-0;
-    fill: none;
-    stroke: #dd224d;
-    stroke-width: 2.2;
-  }
-
-  .postmark text {
-    fill: #dd224d;
-    stroke: none;
-    font: 700 11px var(--font-archivo);
-  }
-
-  .leaving {
-    @apply pointer-events-none absolute inset-0;
-    transform-style: preserve-3d;
-    animation: fly 1000ms 2250ms both cubic-bezier(0.6, 0, 0.9, 0.5);
-  }
-
-  .fold {
-    @apply absolute inset-x-0 h-[33.4%];
-    backface-visibility: visible;
-  }
-
-  .fold-top {
-    @apply top-0 origin-bottom rounded-t-[6px];
-    background: #e7e6e3;
-    animation: fold-down 520ms 100ms both ease-in-out;
-  }
-
-  .fold-middle {
-    @apply top-[33.3%];
-  }
-
-  .fold-bottom {
-    @apply bottom-0 origin-top rounded-b-[6px];
-    background: #ecebe8;
-    animation: fold-up 520ms 480ms both ease-in-out;
-  }
-
-  .envelope {
-    @apply absolute inset-x-0 top-[33.3%] flex h-[33.4%] min-h-36 items-center justify-between rounded-[6px] px-6 sm:px-10;
-    transform: translateZ(4px);
-    animation: turn-over 480ms 1000ms both ease-out;
-  }
-
-  .postmark.is-on {
-    animation: press 260ms 1750ms both cubic-bezier(0.3, 0, 0.3, 1.5);
+  .sides {
+    @apply h-6 w-6 rotate-180 dark:rotate-0;
+    transition: transform 650ms cubic-bezier(0.3, 0, 0.1, 1);
   }
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
+/* The new colours grow out of the disc, so nothing else should fade. */
+.is-switching *:not(.sides) {
+  transition: none !important;
 }
 
-@keyframes fold-down {
-  to {
-    transform: translateZ(2px) rotateX(-180deg);
-  }
-}
-
-@keyframes fold-up {
-  to {
-    transform: translateZ(3px) rotateX(180deg);
-  }
-}
-
-@keyframes turn-over {
-  from {
-    transform: translateZ(4px) rotateX(90deg);
-  }
-}
-
-@keyframes press {
-  from {
-    opacity: 0;
-    transform: scale(2) rotate(-14deg);
-  }
-  to {
-    opacity: 0.9;
-    transform: rotate(-14deg);
-  }
-}
-
-@keyframes fly {
-  30% {
-    transform: translate(-6%, 6%) rotate(3deg);
-  }
-  to {
-    transform: translate(120%, -160%) rotate(-24deg) scale(0.5);
-    opacity: 0;
-  }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrive {
-    animation: none;
-  }
-}
-
-/* Idea 3: the answers and the talk. */
-@layer components {
-  .answer {
-    @apply text-2xl font-semibold leading-tight tracking-[-0.02em] [text-wrap:balance] lg:text-4xl lg:leading-[1.12];
-  }
-
-  .key {
-    @apply rounded border border-line bg-canvas px-1.5 py-0.5 font-sans text-xs text-ink;
-  }
-
-  .tested {
-    animation: tested 260ms both cubic-bezier(0.3, 0, 0.3, 1.5);
-  }
-
-  .waiting {
-    @apply h-2 w-2 rounded-full bg-muted;
-    animation: waiting 700ms infinite alternate ease-in-out;
-  }
-
-  .waiting:nth-child(2) {
-    animation-delay: 150ms;
-  }
-
-  .waiting:nth-child(3) {
-    animation-delay: 300ms;
-  }
-}
-
-@keyframes tested {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
-
-@keyframes waiting {
-  from {
-    opacity: 0.3;
-    transform: translateY(2px);
-  }
-  to {
-    transform: translateY(-3px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tested,
-  .waiting {
-    animation: none;
-  }
-}
-
-/* Idea 4: the plates of the form, with a front and a back. */
-@layer components {
-  .plate {
-    --thick: 18px;
-    @apply relative;
-    transform-style: preserve-3d;
-    transform: translateY(70px) rotateX(-95deg);
-    opacity: 0;
-    transition: transform 900ms cubic-bezier(0.2, 0.75, 0.2, 1), opacity 300ms;
-    transition-delay: calc(var(--order) * 130ms);
-  }
-
-  .plate.is-built {
-    transform: rotateX(0.001deg);
-    opacity: 1;
-  }
-
-  .plate.is-turned {
-    transform: rotateX(180deg);
-  }
-
-  .plate-front,
-  .plate-back {
-    @apply rounded-[12px] p-5 lg:p-7;
-    backface-visibility: hidden;
-  }
-
-  .plate-front {
-    @apply bg-[#30303a] text-[#f3f2f0];
-    color-scheme: dark;
-    transform: translateZ(calc(var(--thick) / 2));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
-  }
-
-  .plate-back {
-    @apply absolute inset-0 flex items-center bg-[#f3f2f0] text-[#131316];
-    transform: rotateX(180deg) translateZ(calc(var(--thick) / 2));
-  }
-
-  .plate-side {
-    @apply absolute inset-x-[10px];
-    height: var(--thick);
-    background: linear-gradient(90deg, #6d6d78, #b9bac2 30%, #83848e 70%, #dd224d);
-  }
-
-  .plate-top {
-    top: calc(var(--thick) / -2);
-    transform: rotateX(90deg);
-  }
-
-  .plate-bottom {
-    bottom: calc(var(--thick) / -2);
-    transform: rotateX(-90deg);
-  }
-
-  .on-plate {
-    @apply mt-1 block w-full rounded-none border-b border-[#8b8b95] bg-transparent text-lg font-normal text-[#f3f2f0];
-  }
-
-  .plate-front :focus-visible {
-    outline-color: #f3f2f0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plate {
+  .sides {
     transition: none;
   }
 }

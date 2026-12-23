@@ -2,6 +2,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import NavBar from "./NavBar";
 import Showcase from "./Showcase";
+import Work from "./Work";
+import RedDot from "./RedDot";
 import Footers from "./Footers";
 
 // The page is dark unless the visitor chose light. The choice lives in the
@@ -19,7 +21,7 @@ const theme = {
   },
 };
 
-export default function Home({ links, children }) {
+export default function Home() {
   const isDarkMode = useSyncExternalStore(theme.subscribe, theme.isDark, () => true);
 
   useEffect(() => {
@@ -28,10 +30,12 @@ export default function Home({ links, children }) {
 
   return (
     <>
-      <NavBar isDarkMode={isDarkMode} setIsDarkMode={theme.set} links={links} />
+      <NavBar isDarkMode={isDarkMode} setIsDarkMode={theme.set} />
       <main>
         <Showcase />
-        {children}
+        <RedDot>
+          <Work />
+        </RedDot>
       </main>
       <Footers isDarkMode={isDarkMode} />
     </>

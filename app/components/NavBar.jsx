@@ -2,16 +2,17 @@
 import React, { useRef } from "react";
 import { assets } from "@/assets/assets";
 import Image from "next/image";
+import ThemeSwitch from "./ThemeSwitch";
 import { useEffect, useState } from "react";
 
 const LINKS = [
   ["work", "Work"],
-  ["services", "Services"],
+  ["skills", "Skills"],
   ["about", "About"],
   ["contact", "Contact"],
 ];
 
-export default function NavBar({ isDarkMode, setIsDarkMode, links = LINKS }) {
+export default function NavBar({ isDarkMode, setIsDarkMode }) {
   const [isScroll, setIsScroll] = useState(false);
   const sideMenu = useRef();
 
@@ -55,7 +56,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode, links = LINKS }) {
         </a>
 
         <ul className="hidden md:flex gap-6 lg:gap-8 items-center">
-          {links.map(([id, name]) => (
+          {LINKS.map(([id, name]) => (
             <li key={id}>
               <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href={`#${id}`}>
                 {name}
@@ -64,17 +65,11 @@ export default function NavBar({ isDarkMode, setIsDarkMode, links = LINKS }) {
           ))}
         </ul>
 
-        <div className="flex gap-4">
-          <button onClick={() => setIsDarkMode(!isDarkMode)}>
-            <Image
-              src={isDarkMode ? assets.sun_icon : assets.moon_icon}
-              className="w-6"
-              alt={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-            />
-          </button>
+        <div className="flex items-center gap-1 lg:gap-3">
+          <ThemeSwitch isDark={isDarkMode} onChange={setIsDarkMode} />
           <a
             href="#contact"
-            className="btn btn-line !hidden !h-11 ml-4 lg:!inline-flex"
+            className="btn btn-line !hidden !h-11 lg:!inline-flex"
           >
             Contact me
           </a>
@@ -100,7 +95,7 @@ export default function NavBar({ isDarkMode, setIsDarkMode, links = LINKS }) {
               className="w-6 cursor-pointer"
             />
           </div>
-          {links.map(([id, name]) => (
+          {LINKS.map(([id, name]) => (
             <li key={id} onClick={closeMenu}>
               <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href={`#${id}`}>
                 {name}
