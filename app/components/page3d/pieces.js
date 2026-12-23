@@ -1,0 +1,96 @@
+// The product page of TrendLama, cut into its pieces. `box` is x, y, width and
+// height on the 1440 by 900 screenshot (public/page.webp), `lift` is how far
+// the piece comes out of the page.
+//
+// `code` is what turns up on the back. It is taken from the TrendLama
+// repository, with lines left out (…). `mark` is the line the text talks about.
+export const PAGE = { width: 1440, height: 900 };
+
+export const pieces = [
+  { box: [72, 149, 659, 751], round: 0, lift: 0.62 },
+  { box: [60, 8, 168, 48], round: 8, lift: 0.4 },
+  { box: [430, 8, 322, 48], round: 8, lift: 0.62 },
+  { box: [961, 10, 236, 44], round: 22, lift: 0.5 },
+  { box: [783, 143, 300, 76], round: 8, lift: 0.5 },
+  { box: [1324, 149, 44, 44], round: 22, lift: 0.5 },
+  { box: [783, 275, 597, 64], round: 8, lift: 0.34 },
+  { box: [783, 509, 222, 54], round: 8, lift: 0.5 },
+  { box: [1087, 587, 281, 56], round: 28, lift: 0.62 },
+  { box: [783, 672, 597, 182], round: 8, lift: 0.26 },
+  {
+    name: "login",
+    box: [1201, 10, 80, 44],
+    round: 22,
+    lift: 0.85,
+    file: "src/server/auth.ts",
+    code: [
+      "betterAuth({",
+      "  database: storage,",
+      "  emailAndPassword: {",
+      "    enabled: true,",
+      "    minPasswordLength: MIN_PASSWORD,",
+      "  },",
+      "  socialProviders: { google: … },",
+      "  session: { expiresIn: 30 * DAY },",
+      "})",
+    ],
+    mark: 2,
+  },
+  {
+    name: "price",
+    box: [783, 224, 106, 42],
+    round: 8,
+    lift: 1,
+    file: "src/server/orders.ts",
+    code: [
+      "const product = products.find(",
+      "  ({ id }) => id === line.id",
+      ");",
+      "…",
+      "lines.push({",
+      "  ...line,",
+      "  name: product.name,",
+      "  price: product.price,",
+      "});",
+    ],
+    mark: 7,
+  },
+  {
+    name: "sizes",
+    box: [783, 399, 597, 98],
+    round: 8,
+    lift: 0.8,
+    file: "src/server/mongo.ts",
+    code: [
+      "session.withTransaction(async () => {",
+      "  …",
+      "  products.updateOne(",
+      "    { …, left: { $gte: quantity } },",
+      '    { $inc: { "stock.$.left": -quantity } }',
+      "  );",
+      "  …",
+      "  orders.insertOne(order);",
+      "});",
+    ],
+    mark: 4,
+  },
+  {
+    name: "bag",
+    box: [795, 587, 281, 56],
+    round: 28,
+    lift: 1,
+    file: "src/stores/bag.ts",
+    code: [
+      "create(persist(",
+      "  (set) => ({ lines: [], … }),",
+      "  {",
+      '    name: "cart",',
+      "    storage: createJSONStorage(",
+      '      safeStorage("localStorage")',
+      "    ),",
+      "  }",
+      "))",
+    ],
+    mark: 5,
+  },
+];

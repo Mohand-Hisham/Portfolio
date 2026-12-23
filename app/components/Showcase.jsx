@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import * as m from "motion/react-m";
 import { workData } from "@/assets/assets";
+import { pieces } from "./page3d/pieces";
 
 const ramp = (value, from, to) => {
   const x = Math.max(0, Math.min(1, (value - from) / (to - from)));
@@ -17,52 +18,61 @@ const ramp = (value, from, to) => {
 };
 
 // The last part of the scroll is stretched, so every project gets its turn.
-const LAST = 0.84;
+const LAST = 0.86;
 const toScene = (scroll) =>
-  scroll < LAST ? (scroll / LAST) * 0.93 : 0.93 + ((scroll - LAST) / (1 - LAST)) * 0.07;
+  scroll < LAST ? (scroll / LAST) * 0.95 : 0.95 + ((scroll - LAST) / (1 - LAST)) * 0.05;
+// -1 is the page that comes apart.
 const toProject = (scroll) =>
-  Math.max(0, Math.min(workData.length - 1, Math.floor(((scroll - LAST) / (1 - LAST)) * workData.length)));
+  Math.max(-1, Math.min(workData.length - 1, Math.floor(((scroll - LAST) / (1 - LAST)) * workData.length)));
 
-// When each text is on screen. The camera moves are in laptop/scene.js.
+// When each text is on screen. The moves of the page are in page3d/scene.js.
 const steps = [
   {
     from: 0.17,
-    to: 0.345,
+    to: 0.34,
     title: "Everything behind it",
-    text: "Take a web app apart and you find the same things every time. These are the four I work on.",
+    text: "This is a real page from TrendLama, a store I built. Each piece has code behind it.",
   },
   {
-    from: 0.385,
-    to: 0.49,
-    title: "Interface",
-    text: "React, Next.js and TypeScript. Pages that work on a phone and a wide monitor, with a mouse, a finger or a keyboard.",
+    name: "login",
+    from: 0.36,
+    to: 0.475,
+    title: "Log in",
+    note: "Better Auth",
+    text: "People log in with email or Google. Passwords are never stored, only a hash of them.",
   },
   {
-    from: 0.52,
-    to: 0.615,
-    title: "Accounts",
-    text: "In TrendLama people log in with email or Google. Passwords are never stored, only a hash of them.",
+    name: "price",
+    from: 0.49,
+    to: 0.605,
+    title: "The price",
+    note: "Next.js server",
+    text: "The server looks up every price itself, so nobody can change one in the browser.",
   },
   {
-    from: 0.65,
+    name: "sizes",
+    from: 0.62,
     to: 0.735,
-    title: "Server",
-    text: "Next.js, Node.js and Express. The server works out every price itself, so nobody can change one in the browser.",
+    title: "The last one",
+    note: "MongoDB",
+    text: "Size S is crossed out because none are left. An order and its stock are saved together, so the last one is never sold twice.",
   },
   {
-    from: 0.765,
-    to: 0.845,
-    title: "Database",
-    text: "MongoDB, Firebase and Supabase. An order and its stock are saved together, so the last item is never sold twice.",
+    name: "bag",
+    from: 0.75,
+    to: 0.865,
+    title: "Add to bag",
+    note: "Zustand",
+    text: "The bag is kept in the browser, so it is still there after a refresh.",
   },
 ];
 
 const labels = [
-  ["interface", "Interface", "React, Next.js"],
-  ["accounts", "Accounts", "Email, Google"],
-  ["server", "Server", "Node.js, Express"],
-  ["database", "Database", "MongoDB, Firebase"],
-];
+  ["login", "Log in"],
+  ["price", "Price"],
+  ["sizes", "Sizes"],
+  ["bag", "Add to bag"],
+].map(([name, title]) => [name, title, steps.find((step) => step.name === name).note]);
 
 const useReducedMotion = () =>
   useSyncExternalStore(
@@ -147,7 +157,7 @@ const Ending = ({ project, onPick }) => (
   </>
 );
 
-// Without WebGL or with reduced motion: the same story as two pictures.
+// Without WebGL or with reduced motion: the same story without the scroll.
 const Still = () => (
   <section id="top" className="wrap pt-[72px]">
     <div className="grid items-center gap-10 py-12 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[5fr_7fr]">
@@ -155,21 +165,28 @@ const Still = () => (
         <Intro />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/laptop-closed.webp" alt="A laptop showing AI Resume Analyzer" className="w-full" />
+      <img src="/page-closed.webp" alt="A product page of TrendLama, a clothing store" className="w-full" />
     </div>
     <div className="grid items-center gap-10 py-12 lg:grid-cols-[7fr_5fr]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/laptop-open.webp" alt="The same laptop taken apart into its parts" className="w-full" />
+      <img src="/page-open.webp" alt="The same page taken apart into its pieces" className="w-full" />
       <div>
         <StepText {...steps[0]} />
       </div>
     </div>
-    <div className="grid gap-x-16 gap-y-12 py-12 sm:grid-cols-2">
-      {steps.slice(1).map((step) => (
-        <div key={step.title}>
-          <StepText {...step} />
-        </div>
-      ))}
+    <div className="grid gap-x-16 gap-y-16 py-12 lg:grid-cols-2">
+      {steps.slice(1).map((step) => {
+        const { file, code } = pieces.find(({ name }) => name === step.name);
+        return (
+          <div key={step.name} className="min-w-0">
+            <StepText {...step} />
+            <figure className="mt-6 overflow-hidden rounded-frame border border-line bg-band">
+              <figcaption className="border-b border-line px-5 py-3 font-code text-sm text-muted">{file}</figcaption>
+              <pre className="overflow-x-auto p-5 font-code text-sm leading-relaxed [font-variant-ligatures:none]">{code.join("\n")}</pre>
+            </figure>
+          </div>
+        );
+      })}
     </div>
   </section>
 );
@@ -180,7 +197,7 @@ const Live = ({ onFail }) => {
   const scene = useRef(null);
   const lines = useRef({});
   const [isReady, setIsReady] = useState(false);
-  const [project, setProject] = useState(0);
+  const [project, setProject] = useState(-1);
 
   const { scrollYProgress } = useScroll({
     target: section,
@@ -193,8 +210,7 @@ const Live = ({ onFail }) => {
     restDelta: 0.0001,
   });
   const time = useTransform(smooth, toScene);
-  const labelOpacity = useTransform(time, (t) => ramp(t, 0.22, 0.26) * (1 - ramp(t, 0.33, 0.355)));
-  const shade = useTransform(time, (t) => ramp(t, 0.36, 0.42) * (1 - ramp(t, 0.86, 0.93)));
+  const labelOpacity = useTransform(time, (t) => ramp(t, 0.2, 0.23) * (1 - ramp(t, 0.32, 0.34)));
 
   const pick = (index) => {
     setProject(index);
@@ -214,8 +230,8 @@ const Live = ({ onFail }) => {
 
     // Lines from the parts to a column of labels, with room between the labels.
     const place = (spots) => {
-      const { clientWidth: width, clientHeight: height } = stage;
-      const isTall = width < height * 1.05;
+      const width = stage.clientWidth;
+      const isTall = window.innerWidth < 1024;
       const column = isTall ? width - 96 : Math.min(width - 190, width * 0.86);
       const gap = isTall ? 50 : 72;
       let lowest = -Infinity;
@@ -231,13 +247,15 @@ const Live = ({ onFail }) => {
       }
     };
 
-    import("./laptop/scene")
+    import("./page3d/scene")
       .then(async ({ createScene }) => {
-        // The keys and chips are painted with the page's own font.
-        await document.fonts.load("500 40px Archivo").catch(() => {});
+        // The code is painted with the font of the site, so it has to be there.
+        const font = getComputedStyle(document.body).getPropertyValue("--font-mono");
+        await Promise.all([500, 700].map((weight) => document.fonts.load(`${weight} 40px ${font}`))).catch(() => {});
         if (isGone) return;
         scene.current = createScene(canvas.current, {
           screens: workData.map(({ screen }) => screen),
+          font,
           onReady: () => setIsReady(true),
           onPlace: place,
         });
@@ -263,16 +281,12 @@ const Live = ({ onFail }) => {
   };
 
   return (
-    <section id="top" ref={section} className="relative h-[760svh]">
+    <section id="top" ref={section} className="relative h-[900svh]">
       <div onPointerMove={follow} className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[72px]">
           <canvas
             ref={canvas}
             className={`h-full w-full transition-opacity duration-700 ${isReady ? "" : "opacity-0"}`}
-          />
-          <m.div
-            style={{ opacity: shade }}
-            className="absolute inset-0 bg-gradient-to-b from-canvas from-[30%] to-transparent to-[52%] lg:bg-gradient-to-r lg:from-[34%] lg:to-[64%]"
           />
           <m.div style={{ opacity: labelOpacity }} className="absolute inset-0">
             <svg className="absolute inset-0 h-full w-full">
@@ -306,7 +320,7 @@ const Live = ({ onFail }) => {
 
         <div className="wrap pointer-events-none absolute inset-x-0 bottom-0 top-[72px] pt-7 lg:flex lg:items-center lg:pt-0">
           <div className="grid lg:w-[38vw] lg:items-center">
-            <Step time={time} from={-1} to={0.13}>
+            <Step time={time} from={-1} to={0.12}>
               <Intro />
             </Step>
             {steps.map(({ from, to, ...step }) => (
@@ -314,7 +328,7 @@ const Live = ({ onFail }) => {
                 <StepText {...step} />
               </Step>
             ))}
-            <Step time={time} from={0.9} to={2}>
+            <Step time={time} from={0.925} to={2}>
               <Ending project={project} onPick={pick} />
             </Step>
           </div>
@@ -324,8 +338,9 @@ const Live = ({ onFail }) => {
   );
 };
 
-// The first screen and the whole story in one place: a laptop that comes apart
-// while the page scrolls, and closes again to show the projects.
+// The first screen and the whole story in one place: a page I built comes
+// apart while the visitor scrolls, its pieces turn around to show their code, and
+// it closes again to show the projects.
 const Showcase = () => {
   const reduceMotion = useReducedMotion();
   const [hasFailed, setHasFailed] = useState(false);

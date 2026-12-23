@@ -1,8 +1,9 @@
 # Design
 
 The site has one idea: **I build what you see, and everything behind it.**
-A laptop shows the finished work. Scrolling takes it apart and shows what is
-behind the screen, then it closes and shows the projects.
+The object on the first screen is a real page from TrendLama. Scrolling takes
+it apart into its own pieces, and each piece turns around to show the code that
+runs it. Then it closes and turns to the other projects.
 
 The direction comes from a few references: near-black pages with one object lit
 from the edges ([MetaLab](https://getdesign.md/design-md/metalab) and
@@ -13,7 +14,7 @@ rauno.me).
 ## The one rule
 
 **Red (`--accent`) is the dot of the logo.** It marks the main button, the
-chosen project and small lights on the laptop. Never use it for text or large
+chosen project, the points on the page and the important line of code. Never use it for text or large
 areas.
 
 ## Color
@@ -37,22 +38,26 @@ Set in `app/globals.css`, used through Tailwind names. Dark is the default.
 ## Shape
 
 8px for buttons and fields, 12px for pictures. No cards and no shadows on the
-page: only the laptop has depth.
+site: only the page in the scene has depth.
 
-## The laptop
+## The page that comes apart
 
-- `laptop/model.js` builds it from simple shapes. Each part has a home and a
-  distance it flies out. There is no model file to download
-- `laptop/scene.js` has the lights, the camera and `SHOTS`: where the camera is
-  at each moment of the scroll
+- **Every label points at the thing it is about.** The price shows the code of
+  the price. Nothing stands for something else
+- `page3d/pieces.js` lists the pieces: where each one is on the screenshot, how
+  far it comes out, and the code on its back. The code comes from the TrendLama
+  repository. Leave lines out with …, but never invent any
+- `page3d/model.js` builds them, `page3d/scene.js` has the lights and how the
+  page stands at each moment of the scroll
 - `Showcase.jsx` has the texts and when each one is shown
+- `public/page.webp` is the screenshot (1440 by 900, at double size) and
+  `public/page-empty.webp` is the same page with grey places for the pieces
 - It only draws when something moves, so it doesn't use the battery at rest
-- With reduced motion, or without WebGL, the same story is two pictures
-  (`public/laptop-closed.webp`, `public/laptop-open.webp`)
-- The chips and texts only name tools that the projects really use
+- With reduced motion, or without WebGL, the same story is two pictures and the
+  code as text (`public/page-closed.webp`, `public/page-open.webp`)
 
 ## Adding a project
 
 Add it to `workData` in `assets/assets.js` with a 16:10 `screen` picture and a
 `flow`: where a request starts, then one row per path. Only describe what the
-project really does. It appears on the laptop and in the list by itself.
+project really does. It appears in the scene and in the list by itself.

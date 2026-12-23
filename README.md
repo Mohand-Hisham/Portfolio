@@ -6,7 +6,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 
 ## Features
 
-- **A laptop that comes apart:** a real 3D laptop opens into its keys, chips and battery while the page scrolls, shows what I work on, then closes and shows each project on its screen.
+- **A page that comes apart:** a real page from TrendLama opens into its pieces in 3D while the visitor scrolls. Each piece turns around to show the code that runs it, then the page closes and turns to the other projects.
 - **How it works:** a button on every project swaps the screenshot for a diagram of how that project works.
 - **Projects section:** each project card shows what it does, its tech stack, a live demo link and a link to its GitHub repository.
 - **Dark and light mode:** dark by default, and the visitor's choice is remembered.
@@ -18,7 +18,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 
 - Next.js (App Router) and React
 - Tailwind CSS
-- three.js for the laptop, Motion for the scroll
+- three.js for the 3D page, Motion for the scroll
 - Deployed on Vercel
 
 ## Projects shown
@@ -45,7 +45,7 @@ Then open http://localhost:3000.
 
 - `app/components/Home.jsx`: the single page and the light and dark mode logic
 - `app/components/Showcase.jsx`: the first screen and the scroll story
-- `app/components/laptop/`: the 3D laptop, its lights and its camera
+- `app/components/page3d/`: the 3D page, its pieces and the code on them
 - `app/components/`: the sections (NavBar, Work, Services, About, Contact, Footer)
 - `DESIGN.md`: colors, type and the rules for using them
 - `assets/assets.js`: images, project data, services and skills
