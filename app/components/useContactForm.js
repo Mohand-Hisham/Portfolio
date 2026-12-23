@@ -6,7 +6,8 @@ const MESSAGES = {
     "Your message didn\u2019t send. Try again, or use the email address on this page.",
 };
 
-export default function useContactForm() {
+/** `onSent` runs after a message was really delivered. */
+export default function useContactForm(onSent) {
   const [status, setStatus] = useState("idle");
 
   const onSubmit = async (event) => {
@@ -25,6 +26,7 @@ export default function useContactForm() {
       if (!data.success) throw new Error(data.message);
       form.reset();
       setStatus("sent");
+      onSent?.();
     } catch {
       // What they wrote stays in the form.
       setStatus("failed");

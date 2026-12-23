@@ -65,3 +65,48 @@
     @apply w-full rounded-btn border border-line bg-band px-3.5 py-3 text-base leading-normal text-ink;
   }
 }
+
+/* Idea 1: things the red dot switches on when it passes. */
+@layer components {
+  .lit {
+    @apply text-muted opacity-40 transition duration-500 data-[on]:text-ink data-[on]:opacity-100;
+  }
+
+  .tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 500ms 100ms;
+  }
+
+  [data-on] .tick {
+    stroke-dashoffset: 0;
+  }
+
+  /* The dot arrives at the left and fills the button. */
+  .dock {
+    @apply relative overflow-hidden border border-accent;
+  }
+
+  .dock::before {
+    content: "";
+    @apply absolute inset-0 bg-accent transition-[clip-path] duration-500;
+    clip-path: circle(0 at 0 50%);
+  }
+
+  .dock[data-on]::before {
+    clip-path: circle(160% at 0 50%);
+  }
+
+  .dock[data-on] {
+    @apply text-white delay-200;
+  }
+
+  .face::after {
+    content: "";
+    @apply absolute -inset-1.5 scale-90 rounded-full border-2 border-accent opacity-0 transition duration-500;
+  }
+
+  .face[data-on]::after {
+    @apply scale-100 opacity-100;
+  }
+}

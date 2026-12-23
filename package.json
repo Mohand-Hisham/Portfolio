@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "matter-js": "^0.20.0",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "react": "^19.2.1",

@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import Image from "next/image";
 import { workData } from "@/assets/assets";
@@ -65,7 +66,7 @@ const Project = ({ project }) => {
 
 const Work = () => (
   <section id="work" className="section">
-    <h2 className="heading">Four projects, all live</h2>
+    <h2 data-place="start" className="heading">Four projects, all live</h2>
     <div className="mt-12 grid gap-20 lg:mt-20 lg:gap-32">
       {workData.map((project) => (
         <Project key={project.id} project={project} />

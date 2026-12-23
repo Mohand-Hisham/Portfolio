@@ -4,7 +4,14 @@ import { assets } from "@/assets/assets";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-export default function NavBar({ isDarkMode, setIsDarkMode }) {
+const LINKS = [
+  ["work", "Work"],
+  ["services", "Services"],
+  ["about", "About"],
+  ["contact", "Contact"],
+];
+
+export default function NavBar({ isDarkMode, setIsDarkMode, links = LINKS }) {
   const [isScroll, setIsScroll] = useState(false);
   const sideMenu = useRef();
 
@@ -48,26 +55,13 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
         </a>
 
         <ul className="hidden md:flex gap-6 lg:gap-8 items-center">
-          <li>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#work">
-              Work
-            </a>
-          </li>
-          <li>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#services">
-              Services
-            </a>
-          </li>
-          <li>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#contact">
-              Contact
-            </a>
-          </li>
+          {links.map(([id, name]) => (
+            <li key={id}>
+              <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href={`#${id}`}>
+                {name}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="flex gap-4">
@@ -106,26 +100,13 @@ export default function NavBar({ isDarkMode, setIsDarkMode }) {
               className="w-6 cursor-pointer"
             />
           </div>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#work">
-              Work
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#services">
-              Services
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#about">
-              About
-            </a>
-          </li>
-          <li onClick={closeMenu}>
-            <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href="#contact">
-              Contact
-            </a>
-          </li>
+          {links.map(([id, name]) => (
+            <li key={id} onClick={closeMenu}>
+              <a className="py-2 font-medium text-muted transition-colors hover:text-ink" href={`#${id}`}>
+                {name}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </>
