@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
 import useContactForm from "../useContactForm";
-import { CV, EMAIL, tools, usedIn } from "./facts";
+import { CV, EMAIL, tools } from "./facts";
 
 const DOT = 7;
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
@@ -281,7 +281,7 @@ const Stop = ({ id, title, text, names, Panel, note, isTurned }) => (
             className="!duration-150 grid grid-cols-[9rem_1fr] items-baseline gap-4 border-t border-line py-2.5 lg:grid-cols-[12rem_1fr] lg:py-3"
           >
             <span className="font-semibold lg:text-xl">{name}</span>
-            <span className="text-sm lg:text-base">{usedIn(tools.find((tool) => tool.name === name))}</span>
+            <span className="text-sm lg:text-base">{tools.find((tool) => tool.name === name).use}</span>
           </Lit>
         ))}
       </ul>
@@ -303,7 +303,7 @@ const Stop = ({ id, title, text, names, Panel, note, isTurned }) => (
 const story = [
   ["Cairo, Egypt", "I live and work here. I speak Arabic, my first language, and English."],
   ["2025", "BSc in Computer Science from Ain Shams University."],
-  ["Four projects", "An AI resume checker, a clothing store, a site that finds customers and a car catalog. All live, all with public code."],
+  ["What I build", "Online stores, tools that use AI, catalogs and sites for businesses. From the first screen to the database."],
   ["Next", "I'm looking for a full-stack role, where I can work on the screens and on everything behind them."],
 ];
 
@@ -542,7 +542,7 @@ const RedDot = ({ children }) => {
         <section id="skills" className="wrap scroll-mt-[72px] pt-16 lg:pt-24">
           <h2 className="heading">What I work with</h2>
           <p className="mt-5 max-w-xl text-lg text-muted lg:text-xl lg:leading-relaxed">
-            Follow the red dot. It is one order in TrendLama, and every stop shows the tools that handle it.
+            Follow the red dot. It is one order in an online store, and every stop shows what I use for that part of the work.
           </p>
           <div className="mt-20 grid gap-24 lg:mt-40 lg:gap-40">
             {stops.map((stop, i) => (

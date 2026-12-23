@@ -121,8 +121,7 @@ export const questions = [
         <div>
           <p className="answer">I&apos;m Mohanad, a full-stack developer in Cairo, Egypt.</p>
           <p className="mt-4 text-muted lg:text-lg">
-            I finished my BSc in Computer Science at Ain Shams University in 2025, and I have built and published four web
-            apps. I speak Arabic, my first language, and excellent English.
+            I finished my BSc in Computer Science at Ain Shams University in 2025, and I build and publish web apps. I speak Arabic, my first language, and excellent English.
           </p>
           <a href={CV} download className="btn btn-line mt-6">
             Download CV
@@ -211,7 +210,7 @@ export const questions = [
     words: "security secure password login auth privacy private key token hack",
     Answer: () => (
       <>
-        <p className="answer">By never trusting the browser. Four examples from my projects.</p>
+        <p className="answer">By never trusting the browser. Here are some examples.</p>
         <Points
           items={[
             ["Prices", "The browser sends only what was picked. The server looks up every price itself."],
@@ -229,7 +228,7 @@ export const questions = [
     words: "testing vitest unit quality bugs",
     Answer: () => (
       <>
-        <p className="answer">Yes, 155 automated tests in three projects. Every dot is one of them.</p>
+        <p className="answer">Yes. These are some of my tests, one dot for each.</p>
         <Tests />
       </>
     ),

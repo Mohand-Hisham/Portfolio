@@ -131,7 +131,7 @@ export const serviceData = [
   {
     title: "Web apps",
     description:
-      "React and Next.js apps in TypeScript, from the first component to the live site. All four projects above are built this way.",
+      "React and Next.js apps in TypeScript, from the first component to the live site.",
   },
   {
     title: "APIs and data",

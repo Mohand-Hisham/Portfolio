@@ -1,4 +1,4 @@
-import { groups, tools, usedIn } from "../facts";
+import { groups, tools } from "../facts";
 
 const looks = {
   interface: { face: "#f3f2f0", text: "#131316", soft: "#55555e", line: "#cfcfd6", edge: "#b9bac2" },
@@ -23,7 +23,7 @@ export const plates = [
     look: looks[id],
     rows: tools
       .filter(({ group }) => group === id)
-      .map((tool) => ({ name: tool.name, long: tool.proof, short: tool.used.length === 3 ? "Three projects" : usedIn(tool) })),
+      .map((tool) => ({ name: tool.name, long: tool.proof, short: tool.use })),
   })),
   {
     id: "me",
@@ -33,7 +33,7 @@ export const plates = [
     title: "I'm Mohanad.",
     story: [
       "I'm a full-stack developer in Cairo, Egypt.",
-      "I finished my BSc in Computer Science at Ain Shams University in 2025, and I have built and published four web apps.",
+      "I finished my BSc in Computer Science at Ain Shams University in 2025, and I build and publish web apps.",
       "I speak Arabic, my first language, and excellent English.",
       "I'm looking for a full-stack role.",
     ],

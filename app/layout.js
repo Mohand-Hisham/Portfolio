@@ -18,7 +18,7 @@ const mono = localFont({
 export const metadata = {
   title: "Mohanad Hisham | Full-Stack Developer in Cairo",
   description:
-    "Mohanad Hisham is a full-stack developer in Cairo, Egypt. Four live projects in React, Next.js and TypeScript, with the code and a diagram of how each one works.",
+    "Mohanad Hisham is a full-stack developer in Cairo, Egypt. Live web apps in React, Next.js and TypeScript, with the code and a diagram of how each one works.",
 };
 
 export default function RootLayout({ children }) {

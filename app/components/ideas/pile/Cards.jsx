@@ -122,7 +122,7 @@ const cards = [
     turn: 2,
     content: (
       <>
-        <p className="text-2xl font-semibold leading-tight lg:text-3xl">Four projects, all live</p>
+        <p className="text-2xl font-semibold leading-tight lg:text-3xl">Some of my work</p>
         <ul className="mt-3">
           {workData.map(({ id, title }) => (
             <li key={id} className="border-t border-[#c9c9d0] first:border-0">
