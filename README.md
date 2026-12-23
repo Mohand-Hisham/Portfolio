@@ -7,6 +7,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 ## Features
 
 - **X-ray first screen:** a lens follows the cursor (or a finger on touch screens) and shows what is behind the page: the hero's real source code and how a request travels through the AI Resume Analyzer.
+- **A store taken apart by scrolling:** TrendLama opens in 3D into its interface, bag, server and database, and one order drops through them.
 - **X-ray on every project:** a button swaps the screenshot for a diagram of how that project works.
 - **Projects section:** each project card shows what it does, its tech stack, a live demo link and a link to its GitHub repository.
 - **Light and dark mode:** follows the visitor's system setting and remembers their choice.
@@ -18,7 +19,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 
 - Next.js (App Router) and React
 - Tailwind CSS
-- Motion for the X-ray lens
+- Motion for the X-ray lens and the scroll scene
 - Deployed on Vercel
 
 ## Projects shown
@@ -46,6 +47,7 @@ Then open http://localhost:3000.
 - `app/page.js`: loads the hero source code for the X-ray lens
 - `app/components/Home.jsx`: the single page and the light and dark mode logic
 - `app/components/Header.jsx`, `HeroLayer.jsx`: the lens, and the layout it reveals
+- `app/components/Teardown.jsx`, `TeardownScene.jsx`: the scroll scene, its texts and its 3D layers
 - `app/components/`: the sections (NavBar, Header, Work, About, Services, Contact, Footer)
 - `DESIGN.md`: colors, type and the rules for using them
 - `assets/assets.js`: images, project data, services and skills

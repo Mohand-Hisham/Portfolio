@@ -10,7 +10,7 @@ getdesign.md. Fonts, layout, the lens and the lime rule are this site's own.
 ## The one rule
 
 **Lime (`#c2ef4e`) means X-ray, and nothing else.** It is used for the lens, the
-X-ray panels and the buttons that open them. Never use it for headings, links or
+X-ray panels, the inner layers of the teardown and the buttons that open them. Never use it for headings, links or
 other buttons.
 
 ## Color
@@ -36,6 +36,18 @@ Set in `app/globals.css`, used through Tailwind names.
 
 4px for tags, 6px for fields, 8px for buttons, 18px for cards and images. No
 shadows: sections are separated by color and thin lines.
+
+## The teardown
+
+Under the hero, TrendLama lifts apart into interface, bag, server and database
+while the page scrolls, and one order drops through them. It is always dark, so
+the lime layers stand out in both themes.
+
+- Everything is worked out from one number, the scroll position `t` (0 to 1), at
+  the top of `TeardownScene.jsx`. The texts and their timing are in `Teardown.jsx`
+- It is CSS 3D with one screenshot. No video and no 3D library
+- With reduced motion it is a still, opened picture with all texts below it
+- Only show what TrendLama's code really does
 
 ## Adding a project
 

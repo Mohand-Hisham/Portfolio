@@ -3,6 +3,7 @@ import NavBar from "./NavBar";
 import Header from "./Header";
 import About from "./About";
 import Services from "./Services";
+import Teardown from "./Teardown";
 import Work from "./Work";
 import Contact from "./Contact";
 import Footers from "./Footers";
@@ -36,6 +37,7 @@ export default function Home({ heroSource }) {
     <>
       <NavBar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
       <Header source={heroSource} />
+      <Teardown />
       <Work />
       <About />
       <Services />
