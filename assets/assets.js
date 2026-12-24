@@ -84,22 +84,23 @@ export const workData = [
     },
   },
   {
-    id: "primewheels",
-    title: "PrimeWheels",
-    screen: "/screens-primewheels.webp",
+    id: "ardenne",
+    title: "Ardenne",
+    screen: "/screens-ardenne.webp",
     description:
-      "Visitors search and filter electric cars, save favorites and compare models side by side.",
+      "Visitors compare fifteen real cars, then build one to order: paint, wheels, brakes and interior, with a 3D view to walk around it. The checkout is a demo.",
     decision:
-      "Pages are rendered on the server, so the cars are already there when the page opens.",
-    stack: ["React", "TypeScript", "TanStack Start", "Tailwind CSS"],
-    bgImage: "/KIENTIC.png",
-    link: "https://prime-wheels.mohandhisham4-b15.workers.dev/",
+      "Each car is rendered in layers that the browser mixes with WebGL, so a new paint shows at once, without loading a new picture.",
+    stack: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "three.js", "WebGL"],
+    bgImage: "/screens-ardenne.webp",
+    link: "https://ardenne-cars.vercel.app/",
     repo: "https://github.com/Mohand-Hisham/prime-wheels",
     // Shown by "How it works". Facts come from the project README.
     flow: {
-      start: ["Visitor", "React 19 pages"],
+      start: ["Visitor", "picks the options"],
       paths: [
-        [["TanStack Start", "renders on the server"], ["cars.ts", "typed car data"]],
+        [["Blender", "renders the layers"], ["WebGL 2", "mixes them into the picture"]],
+        [["three.js", "loads when 360° opens"], ["3D model", "walk around, sit inside"]],
         [["Context store", "cart and favorites"], ["localStorage", "survives a reload"]],
       ],
     },
