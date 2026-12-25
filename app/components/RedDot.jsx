@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
+import DownloadCV from "./DownloadCV";
+import { flyDot, isCalm, middleOf } from "./flyDot";
 import useContactForm from "./useContactForm";
 
 const EMAIL = "mohandhisham4@gmail.com";
@@ -343,9 +345,7 @@ const About = () => (
               <h3 className="text-3xl font-semibold leading-tight tracking-[-0.025em] lg:text-5xl">{title}</h3>
               <p className="mt-2 max-w-xl lg:mt-4 lg:text-xl lg:leading-relaxed">{text}</p>
               {i === story.length - 1 && (
-                <a href="/Mohanad-Hisham-CV.pdf" download className="btn btn-line mt-6 text-ink">
-                  Download CV
-                </a>
+                <DownloadCV className="mt-6 text-ink" />
               )}
             </Lit>
           ))}
@@ -428,11 +428,10 @@ const RedDot = ({ children }) => {
   const dot = useRef(null);
   const face = useRef(null);
   const send = useRef(null);
-  const messenger = useRef(null);
   const [size, setSize] = useState({ width: 0, height: 0, d: "" });
 
   useEffect(() => {
-    const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isStill = isCalm();
     const find = (name) => box.current.querySelector(`[data-place="${name}"]`);
     const lights = [...box.current.querySelectorAll("[data-at]")];
     let guide;
@@ -478,7 +477,7 @@ const RedDot = ({ children }) => {
       frame = place === goal ? 0 : requestAnimationFrame(step);
     };
     const follow = () => {
-      if (isCalm || !guide || frame) return;
+      if (isStill || !guide || frame) return;
       last = performance.now();
       frame = requestAnimationFrame(step);
     };
@@ -509,7 +508,7 @@ const RedDot = ({ children }) => {
         };
       });
       setSize((old) => (old.width === width && old.height === height ? old : { width, height }));
-      place = isCalm ? guide.total : (place ?? target());
+      place = isStill ? guide.total : (place ?? target());
       paint();
       follow();
     };
@@ -525,26 +524,14 @@ const RedDot = ({ children }) => {
   }, []);
 
   // The message leaves the button as a dot and lands on my picture.
-  const deliver = () => {
-    const from = send.current.getBoundingClientRect();
-    const to = face.current.getBoundingClientRect();
-    const land = () => {
-      face.current?.setAttribute("data-on", "");
-      window.setTimeout(() => face.current?.removeAttribute("data-on"), 5000);
-    };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return land();
-    const [x1, y1] = [from.left + from.width / 2, from.top + from.height / 2];
-    const [x2, y2] = [to.left + to.width / 2, to.top + to.height / 2];
-    const high = Math.min(y1, y2) - 120;
-    const frames = Array.from({ length: 21 }, (_, i) => {
-      const t = i / 20;
-      const mix = (a, b, c) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t ** 2 * c;
-      return {
-        transform: `translate(${mix(x1, (x1 + x2) / 2, x2)}px, ${mix(y1, high, y2)}px) scale(${1.6 - t * 0.6})`,
-        opacity: 1,
-      };
-    });
-    messenger.current.animate(frames, { duration: 1100, easing: "cubic-bezier(0.5, 0, 0.3, 1)" }).onfinish = land;
+  const deliver = async () => {
+    if (!isCalm()) {
+      const from = middleOf(send.current);
+      const to = middleOf(face.current);
+      await flyDot(from, to, [(from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 120]);
+    }
+    face.current?.setAttribute("data-on", "");
+    window.setTimeout(() => face.current?.removeAttribute("data-on"), 5000);
   };
 
   return (
@@ -578,11 +565,6 @@ const RedDot = ({ children }) => {
         <About />
         <Contact face={face} send={send} onSent={deliver} />
       </div>
-      <span
-        ref={messenger}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-50 -ml-2 -mt-2 h-4 w-4 rounded-full bg-accent opacity-0"
-      />
     </div>
   );
 };
