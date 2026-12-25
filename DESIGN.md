@@ -71,7 +71,12 @@ the tools, then the story, and ends in the Send button.
 - The line is measured from the places marked with `data-place`, so it follows
   the layout by itself
 - After a message is really sent, the dot flies from the button to the photo
-- With reduced motion the line is drawn and everything is lit from the start
+- When someone downloads the CV, the dot flies from the button to where the browser
+  shows its downloads: the top right on a computer, the top on Android, the bottom
+  on an iPhone (`DownloadCV.jsx`). A page can't see the toolbar, so it aims at the
+  closest edge
+- With reduced motion the line is drawn and everything is lit from the start, and
+  nothing flies
 
 ## Dark and light
 

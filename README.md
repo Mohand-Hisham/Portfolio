@@ -12,7 +12,7 @@ My personal portfolio site. It introduces me as a full-stack web developer in Ca
 - **Projects section:** each project card shows what it does, its tech stack, a live demo link and a link to its GitHub repository.
 - **Dark and light mode:** dark by default, and the visitor's choice is remembered.
 - **Contact form:** messages are delivered by email through [Web3Forms](https://web3forms.com).
-- **CV download:** the latest CV as a PDF, from the first screen and the About section.
+- **CV download:** the latest CV as a PDF, from the first screen and the About section. The red dot flies to where the browser shows its downloads.
 - **Responsive layout:** mobile side menu and layouts for phone, tablet and desktop.
 
 ## Tech stack
@@ -48,6 +48,7 @@ Then open http://localhost:3000.
 - `app/components/Showcase.jsx`: the first screen and the scroll story
 - `app/components/page3d/`: the 3D page, its pieces and the code on them
 - `app/components/RedDot.jsx`: the line and everything on it: skills, About and Contact
+- `app/components/DownloadCV.jsx`: the CV button and the dot that flies from it
 - `app/components/`: the other parts (NavBar, Work, Footer)
 - `DESIGN.md`: colors, type and the rules for using them
 - `assets/assets.js`: images and project data

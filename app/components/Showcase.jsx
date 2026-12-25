@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import * as m from "motion/react-m";
 import { workData } from "@/assets/assets";
+import DownloadCV from "./DownloadCV";
 import { pieces } from "./page3d/pieces";
 
 const ramp = (value, from, to) => {
@@ -99,9 +100,7 @@ const Intro = () => (
       <a href="#work" className="btn btn-solid">
         See my work
       </a>
-      <a href="/Mohanad-Hisham-CV.pdf" download className="btn btn-line">
-        Download CV
-      </a>
+      <DownloadCV />
     </div>
   </>
 );
