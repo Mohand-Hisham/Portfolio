@@ -54,6 +54,9 @@ site: only the page in the scene has depth.
 - `Showcase.jsx` has the texts and when each one is shown
 - `public/page.webp` is the screenshot (1440 by 900, at double size) and
   `public/page-empty.webp` is the same page with grey places for the pieces
+- On a wide screen the projects at the end come one at a time, and none is
+  skipped. If someone scrolls faster than the page turns, the scroll waits until
+  the last one was shown. Links and keys are never stopped
 - It only draws when something moves, so it doesn't use the battery at rest
 - With reduced motion, or without WebGL, the same story is two pictures and the
   code as text (`public/page-closed.webp`, `public/page-open.webp`)

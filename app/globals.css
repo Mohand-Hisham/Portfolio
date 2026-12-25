@@ -20,6 +20,11 @@
 }
 
 @layer base {
+  /* The page keeps its width while the scroll waits for the projects. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   p {
     text-wrap: pretty;
   }
