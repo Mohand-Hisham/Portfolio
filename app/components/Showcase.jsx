@@ -18,13 +18,34 @@ const ramp = (value, from, to) => {
   return x * x * (3 - 2 * x);
 };
 
-// The last part of the scroll is stretched, so every project gets its turn.
-const LAST = 0.86;
-const toScene = (scroll) =>
-  scroll < LAST ? (scroll / LAST) * 0.95 : 0.95 + ((scroll - LAST) / (1 - LAST)) * 0.05;
+// How far the visitor scrolls, in svh: first through the story, then through the
+// projects. On a wide screen every project gets more room, and the last one
+// gets double, so the page doesn't leave while it is still turning.
+const STORY = 688;
+const LAST_PROJECT = workData.length - 1;
+const TURNS_WIDE = workData.length + 1;
+const ROOM = 112;
+const ROOM_WIDE = 50 * TURNS_WIDE;
+const isWide = () => typeof window !== "undefined" && window.innerWidth >= 1024;
+
+// How much of the projects has passed: below 0 is still the story.
+const toPart = (scroll) => {
+  const room = isWide() ? ROOM_WIDE : ROOM;
+  return (scroll * (STORY + room) - STORY) / room;
+};
+const toScene = (scroll) => {
+  const part = toPart(scroll);
+  if (part >= 0) return 0.95 + part * 0.05;
+  return (scroll * (STORY + (isWide() ? ROOM_WIDE : ROOM)) * 0.95) / STORY;
+};
 // -1 is the page that comes apart.
 const toProject = (scroll) =>
-  Math.max(-1, Math.min(workData.length - 1, Math.floor(((scroll - LAST) / (1 - LAST)) * workData.length)));
+  Math.max(-1, Math.min(LAST_PROJECT, Math.floor(toPart(scroll) * (isWide() ? TURNS_WIDE : workData.length))));
+
+// The screen waits here until the last project was shown.
+const HOLD = (STORY + 50 * workData.length) / (STORY + ROOM_WIDE);
+// One turn of the page, a bit less than in page3d/scene.js: its end is very slow.
+const TURN = 700;
 
 // When each text is on screen. The moves of the page are in page3d/scene.js.
 const steps = [
@@ -197,6 +218,8 @@ const Live = ({ onFail }) => {
   const lines = useRef({});
   const [isReady, setIsReady] = useState(false);
   const [project, setProject] = useState(-1);
+  // Where the projects are: `at` runs after `target`, one turn at a time.
+  const queue = useRef({ at: -1, target: -1, timer: 0, isWheel: false });
 
   const { scrollYProgress } = useScroll({
     target: section,
@@ -211,16 +234,80 @@ const Live = ({ onFail }) => {
   const time = useTransform(smooth, toScene);
   const labelOpacity = useTransform(time, (t) => ramp(t, 0.2, 0.23) * (1 - ramp(t, 0.32, 0.34)));
 
-  const pick = (index) => {
+  const show = (index) => {
     setProject(index);
     scene.current?.show(index);
+  };
+  const pick = (index) => {
+    if (queue.current.at === queue.current.target) show(index);
+  };
+
+  const release = () => {
+    document.body.style.overflowY = "";
+  };
+  const showNext = () => {
+    const now = queue.current;
+    now.at += 1;
+    show(now.at);
+    now.timer = window.setTimeout(() => {
+      now.timer = 0;
+      if (now.at < now.target) showNext();
+      else release();
+    }, TURN);
+  };
+  // Down on a wide screen, no project is skipped. Otherwise it goes there directly.
+  const goTo = (index, isDown) => {
+    const now = queue.current;
+    now.target = index;
+    if (isDown && isWide()) {
+      if (!now.timer) showNext();
+      return;
+    }
+    window.clearTimeout(now.timer);
+    now.timer = 0;
+    now.at = index;
+    show(index);
+    release();
   };
 
   useMotionValueEvent(time, "change", (t) => scene.current?.move(t));
   useMotionValueEvent(smooth, "change", (scroll) => {
     const index = toProject(scroll);
-    if (index !== toProject(smooth.getPrevious() ?? 0)) pick(index);
+    if (index !== queue.current.target) goTo(index, index > queue.current.target && scroll > (smooth.getPrevious() ?? 0));
   });
+  // Someone who scrolls faster than the page turns waits for the last project.
+  // Links and keys are never stopped.
+  useEffect(() => {
+    const now = queue.current;
+    let last = window.scrollY;
+    const hold = () => {
+      const isDown = window.scrollY > last;
+      last = window.scrollY;
+      const isDone = now.at === LAST_PROJECT && !now.timer;
+      if (!now.isWheel || !isDown || isDone || !scene.current || !isWide()) return;
+      const { offsetTop, offsetHeight } = section.current;
+      const top = Math.round(offsetTop + (offsetHeight - window.innerHeight) * HOLD);
+      if (last <= top) return;
+      document.body.style.overflowY = "hidden";
+      window.scrollTo({ top, behavior: "instant" });
+      last = top;
+    };
+    const wheel = () => void (now.isWheel = true);
+    const other = () => void (now.isWheel = false);
+    window.addEventListener("scroll", hold, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: true });
+    window.addEventListener("pointerdown", other);
+    window.addEventListener("keydown", other);
+    return () => {
+      window.removeEventListener("scroll", hold);
+      window.removeEventListener("wheel", wheel);
+      window.removeEventListener("pointerdown", other);
+      window.removeEventListener("keydown", other);
+      window.clearTimeout(now.timer);
+      now.timer = 0;
+      document.body.style.overflowY = "";
+    };
+  }, []);
 
   useEffect(() => {
     const stage = canvas.current.parentElement;
@@ -280,7 +367,12 @@ const Live = ({ onFail }) => {
   };
 
   return (
-    <section id="top" ref={section} className="relative h-[900svh]">
+    <section
+      id="top"
+      ref={section}
+      style={{ "--short": `${STORY + ROOM + 100}svh`, "--wide": `${STORY + ROOM_WIDE + 100}svh` }}
+      className="relative h-[var(--short)] lg:h-[var(--wide)]"
+    >
       <div onPointerMove={follow} className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[72px]">
           <canvas
