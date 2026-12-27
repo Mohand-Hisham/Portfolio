@@ -273,6 +273,7 @@ const stops = [
     text: "One less in stock, one more order. Two people can never buy the same last one.",
     tools: [
       ["MongoDB", "Products, orders and accounts"],
+      ["PostgreSQL", "Data in tables that belong together"],
       ["Firebase", "Sign-in and private data"],
     ],
     Panel: Saved,
@@ -286,6 +287,7 @@ const stops = [
       ["Vitest", "Automated tests"],
       ["Git", "The history of every change"],
       ["GitHub", "Sharing my code"],
+      ["Docker", "The same setup on every computer"],
       ["Vite", "Fast builds"],
       ["Vercel", "Putting sites online"],
       ["Cloudflare", "Running apps close to their visitors"],
